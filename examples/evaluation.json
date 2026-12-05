@@ -1,0 +1,18 @@
+{
+  "attemptId": "a-demo",
+  "itemId": "i2",
+  "rubricId": "r1",
+  "rubricVersion": "0.1.0",
+  "proposedLevels": [
+    {
+      "criterionId": "c1",
+      "level": 1,
+      "evidence": "controllo la fonte",
+      "rationale": "Non specifica il contesto applicativo."
+    }
+  ],
+  "limitations": [
+    "Estratto incompleto: secondo criterio non valutato."
+  ],
+  "reviewRequired": true
+}

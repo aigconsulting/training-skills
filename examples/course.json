@@ -1,0 +1,54 @@
+{
+  "id": "alfabetizzazione-ia-pa",
+  "version": "0.1.0",
+  "title": "Alfabetizzazione IA nella PA – estratto dimostrativo",
+  "status": "draft",
+  "objectives": [
+    {
+      "id": "o1",
+      "description": "Distinguere una risposta generata da una fonte verificata."
+    },
+    {
+      "id": "o2",
+      "description": "Descrivere un controllo umano prima di usare un output in un procedimento."
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Introduzione all'IA",
+      "objectiveIds": [
+        "o1"
+      ],
+      "sourceRefs": [
+        "demo-notes-1"
+      ],
+      "prerequisiteIds": []
+    },
+    {
+      "id": "m2",
+      "title": "Rischi e limiti",
+      "objectiveIds": [
+        "o2"
+      ],
+      "sourceRefs": [
+        "demo-notes-2"
+      ],
+      "prerequisiteIds": [
+        "m1"
+      ]
+    }
+  ],
+  "policy": {
+    "version": "0.1.0",
+    "status": "draft",
+    "requiredModuleIds": [
+      "m1",
+      "m2"
+    ],
+    "requiredAssessmentIds": [
+      "final"
+    ],
+    "passingPercent": 80
+  }
+}

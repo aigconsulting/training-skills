@@ -1,0 +1,43 @@
+{
+  "id": "r1",
+  "version": "0.1.0",
+  "status": "draft",
+  "criteria": [
+    {
+      "id": "c1",
+      "description": "Controllo della fonte e del contesto",
+      "levels": [
+        {
+          "level": 0,
+          "descriptor": "Nessun controllo pertinente."
+        },
+        {
+          "level": 1,
+          "descriptor": "Indica controllo fonte o contesto."
+        },
+        {
+          "level": 2,
+          "descriptor": "Descrive verifica della fonte e applicabilità al caso."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "description": "Controllo umano prima dell'uso",
+      "levels": [
+        {
+          "level": 0,
+          "descriptor": "Nessuna verifica umana."
+        },
+        {
+          "level": 1,
+          "descriptor": "Indica revisione umana."
+        },
+        {
+          "level": 2,
+          "descriptor": "Identifica un controllo umano motivato prima dell'impiego."
+        }
+      ]
+    }
+  ]
+}
