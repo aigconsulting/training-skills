@@ -51,11 +51,6 @@
             "type": "string",
             "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
           },
-          "officialPercent": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 100
-          },
           "state": {
             "enum": [
               "validated",
@@ -69,13 +64,24 @@
           "humanReviewRef": {
             "type": "string",
             "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+          },
+          "earnedPoints": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "maxPoints": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
           }
         },
         "required": [
           "assessmentId",
           "assessmentVersion",
           "attemptId",
-          "officialPercent",
+          "earnedPoints",
+          "maxPoints",
           "state",
           "reviewRequired"
         ]

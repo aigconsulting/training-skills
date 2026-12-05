@@ -37,11 +37,12 @@ test('illustrative gate denies draft, visits alone, pending review, wrong versio
  assert.equal(checkReadiness(c,p,[a]),false);
  c.status=c.policy.status=a.status='approved';p.visitedModuleIds=['m1','m2'];
  assert.equal(checkReadiness(c,p,[a]),false);
- p.completedModuleIds=['m1','m2'];p.results=[{assessmentId:'final',assessmentVersion:a.version,attemptId:'demo-1',officialPercent:100,state:'pending-review',reviewRequired:true}];
+ p.completedModuleIds=['m1','m2'];p.results=[{assessmentId:'final',assessmentVersion:a.version,attemptId:'demo-1',earnedPoints:1000,maxPoints:1000,state:'pending-review',reviewRequired:true}];
  assert.equal(checkReadiness(c,p,[a]),false);
  p.results[0].state='validated';assert.equal(checkReadiness(c,p,[a]),false);
- p.results[0].humanReviewRef='review-1';p.results[0].officialPercent=79;assert.equal(checkReadiness(c,p,[a]),false);
- p.results[0].officialPercent=80;assert.equal(checkReadiness(c,p,[a]),true);
+ p.results[0].humanReviewRef='review-1';p.results[0].earnedPoints=799;assert.equal(checkReadiness(c,p,[a]),false);
+ p.results[0].earnedPoints=800;assert.equal(checkReadiness(c,p,[a]),true);
+ p.results[0].earnedPoints=1001;assert.equal(checkReadiness(c,p,[a]),false);p.results[0].earnedPoints=800;
  p.courseVersion='9.0.0';assert.equal(checkReadiness(c,p,[a]),false);
  p.courseVersion=c.version;p.results.push({...p.results[0],attemptId:'demo-2'});assert.equal(checkReadiness(c,p,[a]),false);
 });

@@ -13,6 +13,6 @@ export function checkReadiness(course,progress,approvedAssessments){
   // No implicit selection policy: ambiguity fails closed.
   if(results.length!==1)return false;
   const r=results[0];
-  return (!(r.reviewRequired||a.items.some(i=>i.type==='open'))||!!r.humanReviewRef)&&r.officialPercent>=policy.passingPercent;
+  return (!(r.reviewRequired||a.items.some(i=>i.type==='open'))||!!r.humanReviewRef)&&Number.isInteger(r.earnedPoints)&&Number.isInteger(r.maxPoints)&&r.maxPoints>0&&r.earnedPoints>=0&&r.earnedPoints<=r.maxPoints&&100*r.earnedPoints>=policy.passingPercent*r.maxPoints;
  });
 }
