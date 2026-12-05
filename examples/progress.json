@@ -1,0 +1,10 @@
+{
+  "learnerId": "demo-opaque",
+  "courseId": "alfabetizzazione-ia-pa",
+  "courseVersion": "0.1.0",
+  "visitedModuleIds": [
+    "m1"
+  ],
+  "completedModuleIds": [],
+  "results": []
+}

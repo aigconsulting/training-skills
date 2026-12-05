@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync} from 'node:fs';
+import Ajv2020 from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
+import YAML from 'yaml';
+import {checkReadiness} from './reference-gate.mjs';
+const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
+const names=['training-orchestrator','learning-design','adaptive-learning','ai-tutor','assessment-design','learning-evaluation','learning-analytics','training-certification'];
+const ajv=new Ajv2020({strict:true,allErrors:true});
+addFormats(ajv);
+const validators={};
+for(const n of readdirSync(new URL('../schemas',import.meta.url)).filter(n=>n.endsWith('.schema.json'))){validators[n.replace('.schema.json','')]=ajv.compile(read('schemas/'+n))}
+test('all eight Agent Skills have discoverable metadata and matching names',()=>{
+ assert.deepEqual(readdirSync(new URL('../skills',import.meta.url)).sort(),[...names].sort());
+ for(const n of names){
+  const s=readFileSync(new URL('../skills/'+n+'/SKILL.md',import.meta.url),'utf8');
+  const match=s.match(/^---\n([\s\S]*?)\n---\n/);assert.ok(match,n);
+  const meta=YAML.parse(match[1]);assert.equal(meta.name,n);assert.match(n,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);assert.ok(meta.description.length>0&&meta.description.length<=1024);assert.ok(s.slice(match[0].length).trim().length>300);
+ }
+});
+test('all draft examples validate; source references and objectives resolve',()=>{
+ for(const n of ['course','assessment','rubric','evaluation','progress']){const validate=validators[n];assert.ok(validate(read('examples/'+n+'.json')),JSON.stringify(validate.errors))}
+ const c=read('examples/course.json'),a=read('examples/assessment.json'),r=read('examples/rubric.json');
+ for(const m of c.modules){assert.ok(m.objectiveIds.every(id=>c.objectives.some(o=>o.id===id)));assert.ok(m.prerequisiteIds.every(id=>c.modules.some(x=>x.id===id)))}
+ for(const i of a.items){assert.ok(i.objectiveIds.every(id=>c.objectives.some(o=>o.id===id)));assert.ok(i.sourceRefs.every(id=>c.modules.some(m=>m.sourceRefs.includes(id))));if(i.type==='single-choice')assert.equal(i.options.filter(o=>o.id===i.correctOptionId).length,1);else assert.equal(i.rubricId,r.id)}
+});
+test('invalid structures fail closed',()=>{
+ const a=read('examples/assessment.json');delete a.items[0].correctOptionId;assert.equal(validators.assessment(a),false);
+ const e=read('examples/evaluation.json');e.reviewRequired=false;assert.equal(validators.evaluation(e),false);e.reviewRequired=true;e.officialPercent=100;assert.equal(validators.evaluation(e),false);
+ const c=read('examples/course.json');c.policy.passingPercent=101;assert.equal(validators.course(c),false);
+ assert.equal(validators.certificate({status:'issued'}),false);
+ assert.equal(validators.certificate({id:'demo',learnerId:'opaque',courseId:'c',courseVersion:'1.0.0',policyVersion:'1.0.0',kind:'completion-attestation',issuedAt:'2026-01-01T10:00:00Z',status:'issued',evidenceRefs:['ev-1']}),true);
+});
+test('illustrative gate denies draft, visits alone, pending review, wrong versions, low scores and ambiguous results',()=>{
+ const c=read('examples/course.json'),p=read('examples/progress.json'),a=read('examples/assessment.json');
+ assert.equal(checkReadiness(c,p,[a]),false);
+ c.status=c.policy.status=a.status='approved';p.visitedModuleIds=['m1','m2'];
+ assert.equal(checkReadiness(c,p,[a]),false);
+ p.completedModuleIds=['m1','m2'];p.results=[{assessmentId:'final',assessmentVersion:a.version,attemptId:'demo-1',officialPercent:100,state:'pending-review',reviewRequired:true}];
+ assert.equal(checkReadiness(c,p,[a]),false);
+ p.results[0].state='validated';assert.equal(checkReadiness(c,p,[a]),false);
+ p.results[0].humanReviewRef='review-1';p.results[0].officialPercent=79;assert.equal(checkReadiness(c,p,[a]),false);
+ p.results[0].officialPercent=80;assert.equal(checkReadiness(c,p,[a]),true);
+ p.courseVersion='9.0.0';assert.equal(checkReadiness(c,p,[a]),false);
+ p.courseVersion=c.version;p.results.push({...p.results[0],attemptId:'demo-2'});assert.equal(checkReadiness(c,p,[a]),false);
+});
