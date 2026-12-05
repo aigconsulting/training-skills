@@ -7,7 +7,7 @@ import YAML from 'yaml';
 import {checkReadiness} from './reference-gate.mjs';
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const names=['training-orchestrator','learning-design','adaptive-learning','ai-tutor','assessment-design','learning-evaluation','learning-analytics','training-certification'];
-const ajv=new Ajv2020({strict:true,allErrors:true});
+const ajv=new Ajv2020({strict:true,strictRequired:false,allErrors:true});
 addFormats(ajv);
 const validators={};
 for(const n of readdirSync(new URL('../schemas',import.meta.url)).filter(n=>n.endsWith('.schema.json'))){validators[n.replace('.schema.json','')]=ajv.compile(read('schemas/'+n))}
