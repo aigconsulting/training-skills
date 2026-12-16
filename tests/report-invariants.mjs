@@ -114,5 +114,10 @@ export function skillSpecific(report){
   const open=new Set(report.gaps.map(g=>g.field));
   for(const f of factValue(report,/rispost[ae]?-.*riferit|riferit.*rispost/i))if(f.status==='DICHIARATO'&&!open.has(f.field))errors.push(`ai-tutor: ${f.field}: risposte solo riferite senza lacuna sullo stesso campo`);
  }
+ if(report.skill==='assessment-design'){
+  const finale=factValue(report,/^scopo-prova$/i).some(f=>typeof f.value==='string'&&/final|sommativ|summative|(?<!non )certificativ/i.test(f.value));
+  const validated=factValue(report,/validazion/i).some(f=>f.status==='DECISIONE_APPROVATA');
+  if(report.outcome==='COMPLETO'&&finale&&!validated)errors.push('assessment-design: prova finale o certificativa COMPLETO senza validazione umana registrata');
+ }
  return errors;
 }
