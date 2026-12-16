@@ -68,8 +68,18 @@ test('VERIFICATO requires an examined, dated source; cited documents are never e
  r=base();r.facts.push({field:'criterio-extra',value:'Due controlli',status:'VERIFICATO',source_ids:[]});assert.equal(validate(r),false,'VERIFICATO senza fonti');
 });
 
+test('cited documents: source DICHIARATO or NON_VERIFICABILE; content null DA_CONFERMARE with a gap on the same field',()=>{
+ const cited={id:'circolare',title:'Circolare interna di novembre',kind:'citato-non-fornito',examined:false,date:null,date_kind:null,status:'DICHIARATO'};
+ const content={field:'procedura-circolare',value:null,status:'DA_CONFERMARE',source_ids:['circolare']};
+ const gap={field:'procedura-circolare',status:'DA_CONFERMARE',resolved_by:'Testo della circolare incollato con la data.'};
+ let r=base();r.sources.push(cited);r.facts.push(content);r.gaps.push(gap);assert.ok(ok(r),JSON.stringify(validate.errors)+reportErrors(r));
+ r=base();r.sources.push({...cited,status:'NON_VERIFICABILE'});r.facts.push(content);r.gaps.push(gap);assert.ok(ok(r),'non potrà essere fornito');
+ for(const st of ['DA_CONFERMARE','MANCANTE']){r=base();r.sources.push({...cited,status:st});assert.equal(validate(r),false,'fonte citata '+st)}
+ r=base();r.sources.push(cited);r.facts.push(content);assert.ok(validate(r));assert.match(reportErrors(r).join(),/documento citato e non fornito senza lacuna/);
+});
+
 test('CONFLITTO_FONTI needs two sources, null value and at least one examined text',()=>{
- const cited=id=>({id,title:'Versione riferita '+id,kind:'citato-non-fornito',examined:false,date:null,date_kind:null,status:'DA_CONFERMARE'});
+ const cited=id=>({id,title:'Versione riferita '+id,kind:'citato-non-fornito',examined:false,date:null,date_kind:null,status:'DICHIARATO'});
  let r=base();r.facts.push({field:'livello-c2-alt',value:'2',status:'CONFLITTO_FONTI',source_ids:['rubrica-r1','risposta-a-demo']});assert.equal(validate(r),false);
  r=base();r.sources.push(cited('v1'),cited('v2'));r.facts.push({field:'versione-rubrica',value:null,status:'CONFLITTO_FONTI',source_ids:['v1','v2']});
  assert.ok(validate(r));assert.match(reportErrors(r).join(),/CONFLITTO_FONTI senza testo esaminato/);

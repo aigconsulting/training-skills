@@ -355,11 +355,10 @@
                   "const": null
                 },
                 "status": {
+                  "description": "DICHIARATO: l'utente ne afferma l'esistenza. NON_VERIFICABILE: l'utente dice che non potrà essere fornito.",
                   "enum": [
                     "DICHIARATO",
-                    "DA_CONFERMARE",
-                    "NON_VERIFICABILE",
-                    "MANCANTE"
+                    "NON_VERIFICABILE"
                   ]
                 }
               }

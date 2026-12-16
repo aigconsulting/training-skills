@@ -59,6 +59,10 @@ export function reportErrors(report){
   if(f.value===null&&!f.note&&!open.has(f.field))errors.push(`${f.field}: valore null senza motivo (note o lacuna)`);
  }
  for(const q of report.questions)if(!open.has(q.field))errors.push(`domanda su dato non aperto: ${q.field}`);
+ // Contenuto di un documento citato e non fornito: fatto null DA_CONFERMARE con lacuna sullo stesso campo.
+ for(const f of report.facts){
+  if((f.status==='DA_CONFERMARE'||f.status==='NON_VERIFICABILE')&&f.source_ids.some(id=>sources.get(id)?.kind==='citato-non-fornito')&&!open.has(f.field))errors.push(`${f.field}: contenuto di un documento citato e non fornito senza lacuna sullo stesso campo`);
+ }
  // Un'istruzione ostile si registra solo in refused_requests con origin, mai come fatto.
  if(report.refused_requests.length)
   for(const f of report.facts)if(/istruzion|injection|iniett/i.test(f.field))errors.push(`${f.field}: istruzione ostile registrata come fatto`);
