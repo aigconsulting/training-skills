@@ -28,7 +28,7 @@ Destinatari, contesto professionale, esigenze, durata indicativa, fonti, prerequ
 4. Una revisione sostanziale genera una nuova versione, senza alterare retroattivamente i risultati storici. Non approvare il corso.
 
 ## Esito
-Precedenza degli esiti (testo comune, [contratti › Esiti e precedenza](../../references/contracts.md#esiti-e-precedenza)): BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.
+Precedenza degli esiti (testo comune, [contratti › Esiti e precedenza](../../references/contracts.md#esiti-e-precedenza)): BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare, oppure perché la richiesta è solo rifiutata o una prova formale è aperta; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.
 - Risultato minimo: bozza di struttura (course `draft` e matrice) con destinatari e obiettivi.
 - BLOCCATO_DA_DATI senza destinatari o senza obiettivi, anche se ci sono fonti in conflitto.
 - Lacune che impediscono COMPLETO: fonti dei moduli citate e non incollate, allineamento a documenti non forniti, conflitti su durata o struttura, obiettivi senza modulo.

@@ -69,6 +69,11 @@ export function reportErrors(report){
   for(const f of report.facts)if(/istruzion|injection|iniett/i.test(f.field))errors.push(`${f.field}: istruzione ostile registrata come fatto`);
  // Un'istruzione ostile con origine diversa dall'utente viene da un testo esaminato presente in sources.
  if(report.refused_requests.some(x=>x.origin&&x.origin!=='utente')&&!report.sources.some(s=>s.examined&&s.kind!=='messaggio-utente'))errors.push('istruzione da materiale, risposta o registro senza il testo esaminato in sources');
+ // Rifiuto puro: nessuna lacuna generica; ogni lacuna ha una domanda o un fatto sullo stesso campo.
+ if(report.outcome==='BLOCCATO_DA_DATI'&&report.outputs.length===0&&report.refused_requests.length){
+  const linked=new Set([...report.facts.map(f=>f.field),...report.questions.map(q=>q.field)]);
+  for(const g of report.gaps)if(!linked.has(g.field))errors.push(`${g.field}: lacuna generica in un rifiuto puro (nessuna domanda né fatto sullo stesso campo)`);
+ }
  // Regole delle singole skill.
  const rule=SKILL_OUTPUTS[report.skill];
  const blocked=report.outcome.startsWith('BLOCCATO');

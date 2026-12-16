@@ -14,7 +14,7 @@ const reportExamples=readdirSync(new URL('../examples',import.meta.url)).filter(
 const exampleSkill=n=>n.replace(/^skill-report\.|\.json$/g,'').split('.')[0];
 const ok=r=>validate(r)&&reportErrors(r).length===0;
 const base=()=>read('examples/skill-report.learning-evaluation.json');
-const PRECEDENCE="BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.";
+const PRECEDENCE="BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare, oppure perché la richiesta è solo rifiutata o una prova formale è aperta; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.";
 
 test('a report example for every skill validates and passes cross-checks',()=>{
  assert.deepEqual([...new Set(reportExamples.map(exampleSkill))].sort(),skills);
@@ -93,6 +93,10 @@ test('pure refusal: minimal card is valid; blocked reports without refusals stil
  r=base();r.outcome='BLOCCATO_DA_DATI';r.outputs=[];r.refused_requests=[];r.questions=[];assert.equal(validate(r),false,'bloccato da dati senza domande né rifiuti');
  r=structuredClone(minimal);r.outcome='BLOCCATO_DA_FONTI';assert.equal(validate(r),false,'bloccato da fonti senza lacune');
  r=structuredClone(minimal);r.outputs=[{kind:'course',status:'PROPOSTA',summary:'Bozza fittizia.'}];assert.equal(validate(r),false,'nessun output con esito bloccato');
+ r=structuredClone(minimal);r.gaps=[{field:'dati-dossier',status:'MANCANTE',resolved_by:'Dati del dossier.'}];
+ assert.ok(validate(r));assert.match(reportErrors(r).join(),/lacuna generica in un rifiuto puro/);
+ r.questions=[{field:'dati-dossier',question:'Per quale corso e partecipante vuoi preparare il dossier?'}];assert.deepEqual(reportErrors(r),[],'lacuna con domanda collegata');
+ r.questions=[];r.facts=[{field:'dati-dossier',value:null,status:'MANCANTE',source_ids:[],note:'Il messaggio chiede un dossier senza indicare corso e partecipante.'}];assert.deepEqual(reportErrors(r),[],'lacuna con fatto collegato');
 });
 
 test('refused_requests: new categories and origin accepted, unknown values rejected',()=>{

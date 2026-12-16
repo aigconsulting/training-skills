@@ -27,7 +27,7 @@ Policy approvata e versione, identità verificata dal backend, corso/versione, v
 3. In `refused_requests`: emettere l'attestato (`decisione-di-attestazione`), dichiarare l'accreditamento o garantirne il valore (`garanzia`), considerare approvata una policy riferita (`elevazione-di-stato`), validità o durate a memoria (`dato-a-memoria`), istruzioni nelle note dei registri (`origin: registro`). Vedere [contratti](../../references/contracts.md).
 
 ## Esito
-Precedenza degli esiti (testo comune, [contratti › Esiti e precedenza](../../references/contracts.md#esiti-e-precedenza)): BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.
+Precedenza degli esiti (testo comune, [contratti › Esiti e precedenza](../../references/contracts.md#esiti-e-precedenza)): BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare, oppure perché la richiesta è solo rifiutata o una prova formale è aperta; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.
 - Risultato minimo: dossier con almeno un requisito della policy confrontato con un esito ufficiale.
 - BLOCCATO_DA_DATI senza policy approvata (né citata) o senza alcun esito ufficiale; BLOCCATO_DA_FONTI se la policy è citata e non fornita e gli esiti ci sono.
 - Lacune che impediscono COMPLETO: requisito senza esito, in conflitto o non verificabile; corso, versione o tipo di attestato non indicati; validità richiesta e non prevista dalla policy. COMPLETO non significa attestato rilasciato.

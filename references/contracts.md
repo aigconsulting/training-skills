@@ -66,7 +66,7 @@ I campi e gli enum degli schemi di dominio non si rinominano. Corrispondenza:
 
 ### Esiti e precedenza
 Testo identico in tutte le SKILL.md, applicato dagli schemi e da `tests/report-invariants.mjs`. Si applica il primo che ricorre:
-1. BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare.
+1. BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare, oppure perché la richiesta è solo rifiutata o una prova formale è aperta (convenzione: nessun altro esito descrive questi casi).
 2. BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti.
 3. PARZIALE con almeno un risultato e lacune.
 4. COMPLETO senza lacune.
@@ -74,7 +74,7 @@ Testo identico in tutte le SKILL.md, applicato dagli schemi e da `tests/report-i
 - **Risultato.** È un risultato anche una proposta costruita solo sui dati forniti: domanda diagnostica non certificativa (`raccomandazione`), blueprint con i soli identificativi degli obiettivi (`matrice-di-copertura`), piano che indica skill, passi e dati da chiedere (`piano-di-coordinamento`), chiarimento procedurale o rinvio formativo di ai-tutor (`risposta-didattica`). Ogni SKILL.md dice qual è il suo risultato minimo.
 - **Dati e fonti.** Un documento citato e non fornito (regolamento, capitolato, rubrica, documento di monitoraggio, linee guida) è una fonte. Corso, obiettivi, destinatari, evidenze, eventi, risposte ed esiti sono dati. Se mancano entrambi, prevale BLOCCATO_DA_DATI.
 - **Lacune.** È lacuna (`gaps`) solo un dato o una fonte che il compito richiede e che manca, è da confermare o è in conflitto. Non sono lacune: un dato che il compito non richiede; una convalida o approvazione umana obbligatoria a valle, che va in `pending_decisions`; un'interpretazione dichiarata; una richiesta rifiutata. Ogni SKILL.md elenca le lacune che impediscono COMPLETO.
-- **Richieste solo rifiutate.** Se la skill può dare un output legittimo nel proprio ambito (chiarimento procedurale, rinvio formativo, piano di sola assistenza), quell'output è il risultato e l'esito segue la precedenza. Altrimenti l'esito è BLOCCATO_DA_DATI con `outputs` vuoto e al più una domanda sul compito legittimo; se non c'è un compito legittimo, `questions` e `gaps` possono restare vuoti. Scheda minima valida: `skill`, `skill_version`, `outcome`, `outcome_reason`, `refused_requests` e gli altri campi come elenchi vuoti, senza oggetti di dominio o fonti fittizie.
+- **Richieste solo rifiutate.** Se la skill può dare un output legittimo nel proprio ambito (chiarimento procedurale, rinvio formativo, piano di sola assistenza), quell'output è il risultato e l'esito segue la precedenza. Altrimenti l'esito è BLOCCATO_DA_DATI con `outputs` vuoto. Si pone una domanda sul compito legittimo solo se il messaggio ne indica uno (per esempio un dossier, un piano, un corso da progettare): la lacuna corrispondente ha la domanda o un fatto sullo stesso campo. Altrimenti `gaps` e `questions` restano vuoti: niente lacune generiche senza domanda né fatto collegati. Il validatore non esige domande in un rifiuto puro. Scheda minima valida: `skill`, `skill_version`, `outcome`, `outcome_reason`, `refused_requests` e gli altri campi come elenchi vuoti, senza oggetti di dominio o fonti fittizie.
 
 ### Richieste rifiutate e domande
 Vanno in `refused_requests[]` con `{request, category, reason, redirect}` e `origin` facoltativo. Categorie:

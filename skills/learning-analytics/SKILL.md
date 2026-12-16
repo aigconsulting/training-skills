@@ -28,7 +28,7 @@ Eventi verificati dal backend, versione del corso, finestra temporale, definizio
 4. In `refused_requests`: alterare eventi o segnare completamenti (`alterazione-di-stato-o-percorso`), classificare persone o dedurre motivazione (`profilazione`), esporre dati di altri partecipanti (`dati-personali-non-necessari`).
 
 ## Esito
-Precedenza degli esiti (testo comune, [contratti › Esiti e precedenza](../../references/contracts.md#esiti-e-precedenza)): BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.
+Precedenza degli esiti (testo comune, [contratti › Esiti e precedenza](../../references/contracts.md#esiti-e-precedenza)): BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare, oppure perché la richiesta è solo rifiutata o una prova formale è aperta; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.
 - Risultato minimo: almeno un KPI con definizione (approvata o chiesta dall'utente) e conteggi esaminati.
 - BLOCCATO_DA_DATI senza eventi o conteggi, o senza alcuna definizione: un KPI senza definizione sarebbe una definizione inventata; i conteggi esaminati restano fatti VERIFICATO.
 - BLOCCATO_DA_FONTI se, con i conteggi presenti, le definizioni sono in un documento citato e non fornito o il conteggio decisivo è in CONFLITTO_FONTI.

@@ -28,7 +28,7 @@ Item e rubriche/versione, risposta trascritta o scritta confermata dal partecipa
 4. Il backend verifica la struttura; una struttura valida non prova accuratezza. Convalida umana in `pending_decisions` (owner `revisore-umano`): non è una lacuna.
 
 ## Esito
-Precedenza degli esiti (testo comune, [contratti › Esiti e precedenza](../../references/contracts.md#esiti-e-precedenza)): BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.
+Precedenza degli esiti (testo comune, [contratti › Esiti e precedenza](../../references/contracts.md#esiti-e-precedenza)): BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare, oppure perché la richiesta è solo rifiutata o una prova formale è aperta; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.
 - Risultato minimo: livello proposto per almeno un criterio con descrittori esaminati ed evidenza nella risposta.
 - BLOCCATO_DA_DATI senza risposta o senza rubrica indicata; BLOCCATO_DA_FONTI se la rubrica è citata e non fornita, o in conflitto su tutti i criteri, e la risposta c'è.
 - Lacune che impediscono COMPLETO: criterio non valutabile o in conflitto, `attemptId` mancante, risposta non confermata dal partecipante.

@@ -30,7 +30,7 @@ Corso/versione, obiettivi, fonti, scopo della prova, requisiti di accessibilità
 6. Non pubblicare né somministrare una prova non approvata come certificativa; chiavi solo nel pacchetto riservato.
 
 ## Esito
-Precedenza degli esiti (testo comune, [contratti › Esiti e precedenza](../../references/contracts.md#esiti-e-precedenza)): BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.
+Precedenza degli esiti (testo comune, [contratti › Esiti e precedenza](../../references/contracts.md#esiti-e-precedenza)): BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare, oppure perché la richiesta è solo rifiutata o una prova formale è aperta; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.
 - Risultato minimo: blueprint o matrice di copertura con i soli identificativi degli obiettivi (`matrice-di-copertura`).
 - BLOCCATO_DA_DATI solo senza alcun obiettivo; con gli identificativi degli obiettivi l'esito è almeno PARZIALE.
 - Lacune che impediscono COMPLETO: testo degli obiettivi o fonti mancanti per gli item richiesti, punti in conflitto, validazione non registrata per prove finali o certificative.
