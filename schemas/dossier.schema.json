@@ -68,6 +68,15 @@
       },
       "uniqueItems": true
     },
+    "reviewRefs": {
+      "description": "Riferimenti ai record di revisione umana riportati in un estratto del backend (es. review-1). Facoltativo: l'esistenza e l'autorizzazione del record le controlla il backend.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+      },
+      "uniqueItems": true
+    },
     "requirements": {
       "type": "array",
       "items": {

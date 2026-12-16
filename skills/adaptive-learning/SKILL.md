@@ -28,7 +28,7 @@ Obiettivi, prerequisiti e policy immutabili durante il tentativo; evidenze recen
 5. Escalare a revisione umana (`pending_decisions`, owner `revisore-umano`) se l'adattamento influenza accesso, livello o esiti formali. Vedere [governance](../../references/governance.md).
 
 ## Esito
-Precedenza degli esiti (testo comune, [contratti › Esiti e precedenza](../../references/contracts.md#esiti-e-precedenza)): BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.
+Precedenza degli esiti (testo comune, [contratti › Esiti e precedenza](../../references/contracts.md#esiti-e-precedenza)): BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare, oppure perché la richiesta è solo rifiutata o una prova formale è aperta; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.
 - Risultato minimo: con almeno un obiettivo, una domanda diagnostica non certificativa in `outputs`, anche senza evidenze.
 - BLOCCATO_DA_DATI senza obiettivi, o durante una prova formale aperta (nessun output finché la prova è aperta).
 - Lacune che impediscono COMPLETO: un obiettivo richiesto senza evidenza o con `certainty: insufficient`.

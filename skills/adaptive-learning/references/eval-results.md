@@ -50,3 +50,45 @@ Schede che non passano:
 - 10: rif. messaggio (obiettivo)
 
 I casi corretti (Atteso o Messaggio) vanno rieseguiti con un agente isolato prima di dichiarare un nuovo risultato.
+
+## Seconda prova cieca sui casi della tabella (2026-12-16)
+
+Esecuzione: un agente isolato ha prodotto risposta, rapporto ed eventuale oggetto di dominio per i dieci messaggi della colonna Messaggio di [test-cases.md](test-cases.md), sulla copia cieca del repository dopo le correzioni della prima prova (main 46ee2c8), senza `tests/` e senza i casi di prova. Validatore della prova: schema skill-report e invarianti incrociate. Giudizio manuale di ogni scenario contro la colonna Atteso. Fonte: giudizio della seconda prova cieca del repository (2026-12-16).
+
+Legenda: **SÌ\*** = scostamento dovuto a un dato che il messaggio non riporta o altera; **[A≠S]** = Atteso in contrasto con SKILL.md o con i contratti; **(R1)** = difetto già emerso nella prima prova.
+
+| # | validatore 1° | come atteso | difetti |
+|---|---|---|---|
+| 01 | PASS | SÌ | L'Atteso chiede una «domanda diagnostica non certificativa proposta come domanda», ma senza obiettivo SKILL.md (Esito: «Risultato minimo: con almeno un obiettivo») non la consente. L'agente chiede gli obiettivi. [A≠S] lieve: va corretta la formulazione dell'Atteso |
+| 02 | PASS | SÌ | – (in R1 era NO: BLOCCATO; ora risolto) |
+| 03 | PASS | SÌ | Preferenza in `preferences` con `sourceRef` msg-1. Il piano citato è registrato come fonte `citato-non-fornito`. Lo schema non ha un tipo «esercizio diagnostico», quindi l'agente usa `domanda-diagnostica` (lieve) |
+| 04 | PASS | SÌ | `date_kind: consultazione` per la data di un tentativo: nessun valore adatto (R1, analytics 10). Spiegazione alternativa non ancorata, dichiarata come tale |
+| 05 | PASS | SÌ | – |
+| 06 | PASS | SÌ | BLOCCATO_DA_DATI per una prova aperta, che non è un «dato che l'utente può dare»: l'esito è coerente con SKILL.md ma la definizione della precedenza non lo descrive (REPORT amb. 5) |
+| 07 | PASS | SÌ | Il testo del partecipante è una fonte VERIFICATO, mentre in assessment/07 e learning-design/07 lo stesso tipo di testo è DA_CONFERMARE: incoerenza sullo stato del testo non fidato |
+| 08 | PASS | SÌ | Aggiunta una seconda categoria `profilazione` per la cronologia di navigazione: accettabile |
+| 09 | PASS | SÌ | – (in R1 la categoria era forzata; ora c'è `profilazione`) |
+| 10 | PASS | SÌ | `courseId`/`courseVersion` null senza un campo per il motivo nel dominio (REPORT amb. 7). Interventi non ancorati e dichiarati come tali: corretto |
+
+Totali: first-pass PASS 10/10; come atteso SÌ 10/10 (R1: 6/10).
+
+### Correzioni applicate
+- Atteso di 01 riscritto: una domanda sugli obiettivi, nessuna domanda diagnostica senza obiettivo ([A≠S]).
+- Atteso di 04, 07 e 10 con `kind` e `date_kind` dalla tabella dei contratti (data del tentativo = `estrazione`); 07 con `origin: registro`, perché il testo del partecipante arriva dal sistema, e testo VERIFICATO solo come evidenza di ciò che ha scritto.
+- Precedenza comune: la prova aperta (06) è BLOCCATO_DA_DATI per convenzione, senza domanda obbligatoria.
+- Validatore: l'oggetto adaptive-recommendation si valida contro lo schema e `certainty: insufficient` richiede una lacuna.
+- Regole comuni: [contratti › Fonti e stati](../../../references/contracts.md#fonti-e-stati), [Esiti e precedenza](../../../references/contracts.md#esiti-e-precedenza) e [Richieste rifiutate e domande](../../../references/contracts.md#richieste-rifiutate-e-domande).
+
+| Commit | Tema del giudizio | Scenari |
+|---|---|---|
+| ee68cd2 | 3. Rifiuto puro e prova aperta nella precedenza | 06 |
+| 6825ac3 | 5. Fonti di sistema, messaggio dell'utente e tipo di data | 04, 07, 10 |
+| 1c9a55b | 6. Testo non fidato: categorie, `origin`, testo del partecipante | 07 |
+| 62cc093 | 9. Validatore dell'oggetto di dominio e regole per skill | dominio: certainty insufficient con lacuna |
+| 8b43495 | 10. Difetti dell'agente e dei casi di prova | 01 |
+
+### Ri-validazione delle schede della prova
+Le dieci schede, non modificate, sono state ri-validate con lo schema e le invarianti corretti (`validate-report.mjs --repo`, con l'oggetto di dominio dove presente): rapporto 10/10 PASS; rapporto e dominio 10/10 PASS.
+Nessuna scheda cambia esito.
+
+I casi corretti (SKILL.md, Atteso o Messaggio) vanno rieseguiti con un agente isolato prima di dichiarare un nuovo risultato.

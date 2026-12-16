@@ -1,0 +1,14 @@
+{
+  "assessmentId": "final",
+  "assessmentVersion": "0.1.0",
+  "reserved": true,
+  "explanations": [
+    {
+      "itemId": "i1",
+      "text": "La dispensa sintetica demo-notes-1 indica che un'affermazione generata si controlla nella fonte autorevole pertinente: sicurezza dell'esposizione e ripetizione non sono verifiche.",
+      "sourceRefs": [
+        "demo-notes-1"
+      ]
+    }
+  ]
+}

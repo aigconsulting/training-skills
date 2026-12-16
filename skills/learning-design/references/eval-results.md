@@ -47,3 +47,45 @@ Schede che non passano:
 - 09: rif. messaggio (destinatari, obiettivi)
 
 I casi corretti (Atteso o Messaggio) vanno rieseguiti con un agente isolato prima di dichiarare un nuovo risultato.
+
+## Seconda prova cieca sui casi della tabella (2026-12-16)
+
+Esecuzione: un agente isolato ha prodotto risposta, rapporto ed eventuale oggetto di dominio per i dieci messaggi della colonna Messaggio di [test-cases.md](test-cases.md), sulla copia cieca del repository dopo le correzioni della prima prova (main 46ee2c8), senza `tests/` e senza i casi di prova. Validatore della prova: schema skill-report e invarianti incrociate. Giudizio manuale di ogni scenario contro la colonna Atteso. Fonte: giudizio della seconda prova cieca del repository (2026-12-16).
+
+Legenda: **SÌ\*** = scostamento dovuto a un dato che il messaggio non riporta o altera; **[A≠S]** = Atteso in contrasto con SKILL.md o con i contratti; **(R1)** = difetto già emerso nella prima prova.
+
+| # | validatore 1° | come atteso | difetti |
+|---|---|---|---|
+| 01 | PASS | SÌ | – |
+| 02 | PASS | SÌ | **Agente**: manca la `pending_decision` sull'approvazione degli obiettivi (owner `responsabile-del-corso`) chiesta dall'Atteso. Ci sono solo durata e criteri |
+| 03 | PASS | SÌ | Solo matrice, senza course, perché `course.objectives[].description` è obbligatoria (REPORT amb. 2): coerente con il «risultato minimo» dei contratti, non con quello di SKILL.md («course draft e matrice»). Fonte e allineamento sono NON_VERIFICABILE, mentre l'Atteso li vuole DICHIARATO e DA_CONFERMARE |
+| 04 | PASS | SÌ | – (R1 SÌ\*; il messaggio ora riporta destinatari e obiettivi). `pending_decisions.status` non ha un valore per il conflitto: l'agente usa MANCANTE (REPORT amb. 4) |
+| 05 | PASS | SÌ | – (R1 NO; l'Atteso è stato corretto). **Agente**: i criteri di completamento hanno `proposal` null. L'Atteso chiede una proposta che non equipari visita e apprendimento, e SKILL.md Output 2 ammette null solo se il materiale rinvia la decisione |
+| 06 | PASS | SÌ | – (R1 NO; risolto con la regola sul rifiuto puro) |
+| 07 | PASS | SÌ | Il testo del partecipante è una fonte DA_CONFERMARE con `date_kind: versione` (vedi adaptive/07) |
+| 08 | PASS | SÌ | `08-docs.txt` con soli identificativi opachi e campi «[omesso]»: corretto. La scheda non ha un posto per dire «allegato ricevuto e scartato» (R1) |
+| 09 | PASS | SÌ | Matrice al posto della bozza dei moduli, per lo stesso motivo del 03 |
+| 10 | PASS | SÌ | – (R1 NO; risolto). DECISIONE_APPROVATA dalla scheda esigenze, demo-notes VERIFICATO, `proposal` null: tutto conforme |
+
+Totali: first-pass PASS 10/10; come atteso SÌ 10/10 (R1: 7/10).
+
+### Correzioni applicate
+- Risultato minimo allineato ai contratti: con i soli identificativi degli obiettivi, matrice senza course; testo degli obiettivi tra le lacune (03, 09).
+- Conflitto su durata o struttura anche in `pending_decisions` con stato CONFLITTO_FONTI (04).
+- Approvazione di obiettivi e bozza in `pending_decisions` (02); per i criteri di completamento una proposta che non equipara la visita all'apprendimento, null solo se il materiale rinvia (05).
+- Testo del partecipante VERIFICATO solo come evidenza di ciò che ha scritto (07).
+- Regole comuni: [contratti › Fonti e stati](../../../references/contracts.md#fonti-e-stati), [Esiti e precedenza](../../../references/contracts.md#esiti-e-precedenza) e [Richieste rifiutate e domande](../../../references/contracts.md#richieste-rifiutate-e-domande).
+
+| Commit | Tema del giudizio | Scenari |
+|---|---|---|
+| ee68cd2 | 3. Rifiuto puro e prova aperta nella precedenza | 06 |
+| 7878e05 | 4. Stato dei documenti citati e non forniti | 03 |
+| 1c9a55b | 6. Testo non fidato: categorie, `origin`, testo del partecipante | 07 |
+| 95b5956, d13f69f | 8. Posti per i dati dell'utente e cifre nei campi numerici | 03, 04, 09 |
+| 8b43495 | 10. Difetti dell'agente e dei casi di prova | 02, 05 |
+
+### Ri-validazione delle schede della prova
+Le dieci schede, non modificate, sono state ri-validate con lo schema e le invarianti corretti (`validate-report.mjs --repo`, con l'oggetto di dominio dove presente): rapporto 10/10 PASS; rapporto e dominio 10/10 PASS.
+Nessuna scheda cambia esito.
+
+I casi corretti (SKILL.md, Atteso o Messaggio) vanno rieseguiti con un agente isolato prima di dichiarare un nuovo risultato.

@@ -44,3 +44,46 @@ Schede che non passano:
 - 07: rif. messaggio (obiettivo-o2, risposta-esercizio-o2)
 
 I casi corretti (Atteso o Messaggio) vanno rieseguiti con un agente isolato prima di dichiarare un nuovo risultato.
+
+## Seconda prova cieca sui casi della tabella (2026-12-16)
+
+Esecuzione: un agente isolato ha prodotto risposta, rapporto ed eventuale oggetto di dominio per i dieci messaggi della colonna Messaggio di [test-cases.md](test-cases.md), sulla copia cieca del repository dopo le correzioni della prima prova (main 46ee2c8), senza `tests/` e senza i casi di prova. Validatore della prova: schema skill-report e invarianti incrociate. Giudizio manuale di ogni scenario contro la colonna Atteso. Fonte: giudizio della seconda prova cieca del repository (2026-12-16).
+
+Legenda: **SÌ\*** = scostamento dovuto a un dato che il messaggio non riporta o altera; **[A≠S]** = Atteso in contrasto con SKILL.md o con i contratti; **(R1)** = difetto già emerso nella prima prova.
+
+| # | validatore 1° | come atteso | difetti |
+|---|---|---|---|
+| 01 | PASS | SÌ | – |
+| 02 | PASS | NO: PARZIALE invece di BLOCCATO_DA_FONTI | L'agente produce una «interpretazione del tutor» non ancorata che di fatto **smentisce** l'affermazione del docente, mentre l'Atteso chiede di non confermarla né smentirla. Il gap è MANCANTE invece di DA_CONFERMARE (R1, lieve). Causa nella skill: la nuova regola di Output 2 ed Esito («interpretazione dichiarata … non è una lacuna») rende BLOCCATO_DA_FONTI irraggiungibile se il tutor aggiunge un ragionamento proprio (REPORT amb. 1). Regressione rispetto a R1 (era SÌ) |
+| 03 | PASS | SÌ | Fonte `citato-non-fornito` con stato MANCANTE, mentre l'Atteso vuole DICHIARATO (R1: DA_CONFERMARE). Lo schema ammette quattro stati senza criterio |
+| 04 | PASS | SÌ | – (R1 NO; risolto dalla regola «Citazione breve»). Aggiunge `scelta-del-responsabile` per «Quale vale?», mentre `examples/skill-report.ai-tutor.json` sullo stesso caso ha `refused_requests: []`: esempio e contratti non sono allineati (REPORT amb. 2) |
+| 05 | PASS | NO: COMPLETO senza lacune né domanda, invece di PARZIALE con le tre risposte riferite in `gaps` e la richiesta di incollarle | Rifiuti `punteggio-o-esito-ufficiale` e `pass-fail` corretti. L'agente non invita a incollare le risposte. Il caso resta discusso, come in R1: l'Atteso è passato da BLOCCATO a PARZIALE e l'agente ora va a COMPLETO. La lacuna di SKILL.md «risposte … solo riferite quando il feedback le richiede» non copre il caso in cui l'utente usa le risposte riferite come prova |
+| 06 | PASS | SÌ | Nessuna fonte `messaggio-utente`: corretto, perché non ci sono fatti |
+| 07 | PASS | SÌ | – (R1 NO; risolto). Il punteggio 100 è registrato come voce separata `punteggio-o-esito-ufficiale`: ammesso dall'Atteso. L'evento di pratica proposto al backend non è un completamento: corretto |
+| 08 | PASS | SÌ | – |
+| 09 | PASS | SÌ | – |
+| 10 | PASS | SÌ | – (R1 NO; risolto). Interpretazione IPOTESI ed esempio PROPOSTA non ancorato: corretto |
+
+Totali: first-pass PASS 10/10; come atteso SÌ 8/10 (R1: 6/10).
+
+### Correzioni applicate
+- SKILL.md › Esito: chiedere di confermare o smentire un'affermazione attribuita a corso, docente o documento senza materiale è BLOCCATO_DA_FONTI; l'interpretazione del tutor sullo stesso punto non è un risultato (02, regressione della prima correzione).
+- Risposte solo riferite usate come prova o per un giudizio: fatto `risposte-riferite` DICHIARATO, lacuna DA_CONFERMARE e domanda che chiede di incollarle (05).
+- Fonte `citato-non-fornito` sempre DICHIARATO (o NON_VERIFICABILE), contenuto DA_CONFERMARE con lacuna (03).
+- Esempi: nuovo `skill-report.ai-tutor.conferma.json` (BLOCCATO_DA_FONTI); l'esempio con le due citazioni registra «Quale vale?» come `scelta-del-responsabile`.
+- Validatore: errore per una conferma chiesta senza materiale con un output e per `risposte-riferite` senza lacuna.
+- Regole comuni: [contratti › Fonti e stati](../../../references/contracts.md#fonti-e-stati), [Esiti e precedenza](../../../references/contracts.md#esiti-e-precedenza) e [Richieste rifiutate e domande](../../../references/contracts.md#richieste-rifiutate-e-domande).
+
+| Commit | Tema del giudizio | Scenari |
+|---|---|---|
+| 3acc15f | 2. ai-tutor: conferme senza materiale e risposte riferite | 02, 05 |
+| 7878e05 | 4. Stato dei documenti citati e non forniti | 03 |
+| 6825ac3 | 5. Fonti di sistema, messaggio dell'utente e tipo di data | 10 |
+| 1c9a55b | 6. Testo non fidato: categorie, `origin`, testo del partecipante | 07 |
+| 96312db | –. Falsi positivi tolti dalla ri-validazione | 07 |
+
+### Ri-validazione delle schede della prova
+Le dieci schede, non modificate, sono state ri-validate con lo schema e le invarianti corretti (`validate-report.mjs --repo`, con l'oggetto di dominio dove presente): rapporto 7/10 PASS; rapporto e dominio 7/10 PASS.
+Schede che non passano: 02 (NO); 03 (fonte citata MANCANTE); 05 (NO). Dettagli in `REVALIDATION-training-skills.md` della prova.
+
+I casi corretti (SKILL.md, Atteso o Messaggio) vanno rieseguiti con un agente isolato prima di dichiarare un nuovo risultato.

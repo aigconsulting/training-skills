@@ -44,8 +44,8 @@
     },
     {
       "id": "registro-backend",
-      "title": "Registro del backend (frase citata nel messaggio)",
-      "kind": "testo-incollato",
+      "title": "Registro del backend del 9 dicembre 2026 (citato nel messaggio come estratto del sistema)",
+      "kind": "fornito-dal-sistema",
       "examined": true,
       "date": "2026-12-09",
       "date_kind": "estrazione",

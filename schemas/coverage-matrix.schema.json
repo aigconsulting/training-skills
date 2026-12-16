@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aigconsulting.it/training-skills/schemas/coverage-matrix.schema.json",
+  "title": "coverage-matrix",
+  "description": "Matrice di copertura (blueprint) di learning-design e assessment-design: per ogni obiettivo moduli, item, evidenza e formato. Vale anche con i soli identificativi degli obiettivi; ciò che non è fornito resta null o elenco vuoto, mai inventato.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+    },
+    "courseId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "courseVersion": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "purpose": {
+      "enum": [
+        "diagnostic",
+        "formative",
+        "summative",
+        null
+      ]
+    },
+    "status": {
+      "const": "draft"
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "objectiveId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+          },
+          "objectiveText": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 5000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "moduleIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+            },
+            "uniqueItems": true
+          },
+          "itemIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+            },
+            "uniqueItems": true
+          },
+          "evidence": {
+            "description": "Evidenza valutativa prevista per l'obiettivo; null se non ancora definita.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 5000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "format": {
+            "description": "Formato previsto (per esempio single-choice, open, esercitazione); null se non definito.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 5000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cognitiveLevel": {
+            "description": "Difficoltà cognitiva prevista; null se non definita.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 5000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sourceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+            },
+            "uniqueItems": true
+          },
+          "note": {
+            "description": "Nota sulla riga (per esempio perché un campo è null).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          }
+        },
+        "required": [
+          "objectiveId",
+          "objectiveText",
+          "moduleIds",
+          "itemIds",
+          "evidence",
+          "format",
+          "sourceRefs"
+        ]
+      }
+    }
+  },
+  "required": [
+    "id",
+    "courseId",
+    "courseVersion",
+    "purpose",
+    "status",
+    "rows"
+  ]
+}

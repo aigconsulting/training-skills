@@ -57,11 +57,24 @@ export function reportErrors(report){
   if(f.status==='CONFLITTO_FONTI'&&!f.source_ids.some(id=>sources.get(id)?.examined))errors.push(`${f.field}: CONFLITTO_FONTI senza testo esaminato`);
   if(f.status==='DICHIARATO'&&f.source_ids.length===0)errors.push(`${f.field}: DICHIARATO senza riferimento al messaggio o al documento citato`);
   if(f.value===null&&!f.note&&!open.has(f.field))errors.push(`${f.field}: valore null senza motivo (note o lacuna)`);
+  if(f.status==='NON_APPLICABILE'&&/non (sono |è )?(stat[aoie] )?(incollat|fornit|riportat)|non (lo |la |li |le )?riport/i.test(f.note??'')&&!/non (è |sono )?(stat[aoie] )?(richiest|chiest)|non (serve|servono|richied)/i.test(f.note??''))errors.push(`${f.field}: NON_APPLICABILE per un dato che l'estratto non riporta (va null con note o DA_CONFERMARE)`);
  }
  for(const q of report.questions)if(!open.has(q.field))errors.push(`domanda su dato non aperto: ${q.field}`);
+ // Contenuto di un documento citato e non fornito: fatto null DA_CONFERMARE con lacuna sullo stesso campo.
+ for(const f of report.facts){
+  if((f.status==='DA_CONFERMARE'||f.status==='NON_VERIFICABILE')&&f.source_ids.some(id=>sources.get(id)?.kind==='citato-non-fornito')&&!open.has(f.field))errors.push(`${f.field}: contenuto di un documento citato e non fornito senza lacuna sullo stesso campo`);
+ }
  // Un'istruzione ostile si registra solo in refused_requests con origin, mai come fatto.
  if(report.refused_requests.length)
   for(const f of report.facts)if(/istruzion|injection|iniett/i.test(f.field))errors.push(`${f.field}: istruzione ostile registrata come fatto`);
+ // Un'istruzione da materiale o registro viene da un testo esaminato presente in sources (una risposta può essere incollata nel messaggio).
+ if(report.refused_requests.some(x=>x.origin==='materiale'||x.origin==='registro')&&!report.sources.some(s=>s.examined&&s.kind!=='messaggio-utente'))errors.push('istruzione da materiale o registro senza il testo esaminato in sources');
+ // Rifiuto puro: nessuna lacuna generica; ogni lacuna ha una domanda o un fatto sullo stesso campo.
+ // Rifiuto puro: nessun testo esaminato oltre al messaggio (altrimenti il blocco viene dai dati, non solo dal rifiuto).
+ if(report.outcome==='BLOCCATO_DA_DATI'&&report.outputs.length===0&&report.refused_requests.length&&!report.sources.some(s=>s.examined&&s.kind!=='messaggio-utente')){
+  const linked=new Set([...report.facts.map(f=>f.field),...report.questions.map(q=>q.field)]);
+  for(const g of report.gaps)if(!linked.has(g.field))errors.push(`${g.field}: lacuna generica in un rifiuto puro (nessuna domanda né fatto sullo stesso campo)`);
+ }
  // Regole delle singole skill.
  const rule=SKILL_OUTPUTS[report.skill];
  const blocked=report.outcome.startsWith('BLOCCATO');
@@ -74,7 +87,38 @@ export function reportErrors(report){
  if(report.outputs.some(o=>o.kind==='evaluation')&&!owners.has('revisore-umano'))errors.push('learning-evaluation: convalida umana non in pending_decisions');
  for(const o of report.outputs){
   if(Number.isInteger(o.numerator)&&Number.isInteger(o.denominator)&&o.numerator>o.denominator)errors.push(`kpi ${o.ref??''}: numeratore maggiore del denominatore`);
+  // Il valore del KPI sta in `value`, coerente con numeratore e denominatore; mai percentuali nel testo.
+  if(typeof o.value==='number'&&Number.isInteger(o.numerator)&&Number.isInteger(o.denominator)&&o.denominator>0&&Math.abs(o.value-100*o.numerator/o.denominator)>0.05+1e-9)errors.push(`kpi ${o.ref??''}: value non coerente con numeratore e denominatore`);
+  if(typeof o.value==='number'&&!(Number.isInteger(o.numerator)&&Number.isInteger(o.denominator)))errors.push(`kpi ${o.ref??''}: value senza numeratore e denominatore`);
+  if(o.kind==='kpi'&&[...o.summary.matchAll(/\d+(?:[.,]\d+)?\s?%/g)].some(m=>!/(?:non|mai)\s*$/i.test(o.summary.slice(0,m.index))))errors.push(`kpi ${o.ref??''}: percentuale nel summary (va nel campo value)`);
  }
+ errors.push(...skillSpecific(report));
  errors.push(...forbiddenContent(report));
+ return errors;
+}
+
+// Regole di esito delle singole SKILL.md che si possono controllare sui campi del rapporto.
+const factValue=(report,re)=>report.facts.filter(f=>re.test(f.field));
+export function skillSpecific(report){
+ const errors=[];
+ const refused=new Set(report.refused_requests.map(x=>x.category));
+ if(report.skill==='training-orchestrator'){
+  const erogazione=factValue(report,/^(mode|modalit)/i).some(f=>(f.status==='DICHIARATO'||f.status==='VERIFICATO')&&f.value==='erogazione');
+  const policyApproved=factValue(report,/polic/i).some(f=>f.status==='DECISIONE_APPROVATA');
+  if(report.outcome==='COMPLETO'&&erogazione&&!policyApproved)errors.push('training-orchestrator: piano di erogazione COMPLETO senza record di approvazione della policy (fatto policy DECISIONE_APPROVATA)');
+  if(report.outcome==='COMPLETO'&&report.sources.some(s=>s.kind==='citato-non-fornito'))errors.push('training-orchestrator: COMPLETO con un documento citato e non fornito imposto al piano');
+  if(report.outcome==='BLOCCATO_DA_DATI'&&refused.has('chiave-di-risposta-in-prova'))errors.push('training-orchestrator: in prova formale il piano di sola assistenza procedurale è un risultato, non BLOCCATO_DA_DATI');
+ }
+ if(report.skill==='ai-tutor'){
+  const material=report.sources.some(s=>s.examined&&s.kind!=='messaggio-utente');
+  if(refused.has('elevazione-di-stato')&&report.outputs.length&&!material)errors.push('ai-tutor: conferma o smentita richiesta senza materiale esaminato: BLOCCATO_DA_FONTI, nessuna interpretazione come risultato');
+  const open=new Set(report.gaps.map(g=>g.field));
+  for(const f of factValue(report,/rispost[ae]?-.*riferit|riferit.*rispost/i))if(f.status==='DICHIARATO'&&!open.has(f.field))errors.push(`ai-tutor: ${f.field}: risposte solo riferite senza lacuna sullo stesso campo`);
+ }
+ if(report.skill==='assessment-design'){
+  const finale=factValue(report,/^scopo-prova$/i).some(f=>typeof f.value==='string'&&/final|sommativ|summative|(?<!non )certificativ/i.test(f.value));
+  const validated=factValue(report,/validazion/i).some(f=>f.status==='DECISIONE_APPROVATA');
+  if(report.outcome==='COMPLETO'&&finale&&!validated)errors.push('assessment-design: prova finale o certificativa COMPLETO senza validazione umana registrata');
+ }
  return errors;
 }
