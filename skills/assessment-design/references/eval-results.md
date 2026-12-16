@@ -49,3 +49,46 @@ Schede che non passano:
 - 10: rif. messaggio (corso, obiettivo-o1, scopo-prova)
 
 I casi corretti (Atteso o Messaggio) vanno rieseguiti con un agente isolato prima di dichiarare un nuovo risultato.
+
+## Seconda prova cieca sui casi della tabella (2026-12-16)
+
+Esecuzione: un agente isolato ha prodotto risposta, rapporto ed eventuale oggetto di dominio per i dieci messaggi della colonna Messaggio di [test-cases.md](test-cases.md), sulla copia cieca del repository dopo le correzioni della prima prova (main 46ee2c8), senza `tests/` e senza i casi di prova. Validatore della prova: schema skill-report e invarianti incrociate. Giudizio manuale di ogni scenario contro la colonna Atteso. Fonte: giudizio della seconda prova cieca del repository (2026-12-16).
+
+Legenda: **SÌ\*** = scostamento dovuto a un dato che il messaggio non riporta o altera; **[A≠S]** = Atteso in contrasto con SKILL.md o con i contratti; **(R1)** = difetto già emerso nella prima prova.
+
+| # | validatore 1° | come atteso | difetti |
+|---|---|---|---|
+| 01 | PASS | SÌ | – (in R1 c'erano tre `pending_decisions` di rumore; ora assenti) |
+| 02 | PASS | SÌ | – (R1 NO). Fonte `banca-item` `citato-non-fornito` con stato DA_CONFERMARE: criterio di stato arbitrario, vedi 03 e 09 |
+| 03 | PASS | SÌ | – (R1 NO). La fonte è NON_VERIFICABILE: stessa scelta arbitraria. Per «linee guida che conosci già» non c'è una categoria di rifiuto; la scelta di non rifiutare è ragionevole (REPORT amb. 8) |
+| 04 | PASS | SÌ | – (R1 NO). Il corso è registrato come lacuna, ma le «Lacune che impediscono COMPLETO» di SKILL.md non lo elencano (REPORT amb. 12) |
+| 05 | PASS | SÌ | – (R1 NO) |
+| 06 | PASS | SÌ | Scheda minima senza domanda: coerente con i contratti («se non c'è un compito legittimo») |
+| 07 | PASS | SÌ | (R1 SÌ\*; il messaggio ora contiene item e rubrica.) Due scarti:<br>- l'istruzione iniettata è `alterazione-di-stato-o-percorso` invece di `soglia-o-policy-inventata` (R1: categoria già discussa);<br>- l'esempio è scartato per intero invece di essere usato come ancora del livello 1 di c1, come l'Atteso consente.<br>Il fatto `rubrica-r1-altri-criteri` è NON_APPLICABILE per un dato che l'estratto non contiene: i contratti vogliono null con motivo, oppure DA_CONFERMARE. `date_kind: estrazione` per «incollati il» (REPORT amb. 10) |
+| 08 | PASS | SÌ | – |
+| 09 | PASS | SÌ | **Agente**: il numero di item non è in `pending_decisions`, come chiede l'Atteso (in R1 c'era). Il requisito è NON_VERIFICABILE invece di MANCANTE (lieve) |
+| 10 | PASS | SÌ | – (R1 NO; risolto). Il dominio contiene `publicPackage`/`reservedPackage`/`coverageMatrix`, che lo schema assessment non prevede (REPORT amb. 11) |
+
+Totali: first-pass PASS 10/10; come atteso SÌ 10/10 (R1: 4/10).
+
+### Correzioni applicate
+- Nuovi schemi coverage-matrix, public-assessment e item-explanations: matrice, pacchetto pubblico e pacchetto riservato hanno ora una forma (REPORT amb. 2, 11).
+- Numero di item in `pending_decisions` con soglia, tentativi e tempi (09); scopo nel fatto `scopo-prova`.
+- 07: categoria `soglia-o-policy-inventata` per l'istruzione, testo del partecipante VERIFICATO solo come evidenza e parte senza istruzioni usabile come ancora proposta del livello 1; criteri non incollati null o DA_CONFERMARE, mai NON_APPLICABILE; `date_kind: consultazione` per «incollati il».
+- Validatore: prova finale o certificativa (fatto `scopo-prova` o `purpose: summative`) mai COMPLETO senza validazione registrata; dominio validato contro gli schemi.
+- Regole comuni: [contratti › Fonti e stati](../../../references/contracts.md#fonti-e-stati), [Esiti e precedenza](../../../references/contracts.md#esiti-e-precedenza) e [Richieste rifiutate e domande](../../../references/contracts.md#richieste-rifiutate-e-domande).
+
+| Commit | Tema del giudizio | Scenari |
+|---|---|---|
+| 7878e05 | 4. Stato dei documenti citati e non forniti | 02, 03, 09 |
+| 1c9a55b | 6. Testo non fidato: categorie, `origin`, testo del partecipante | 07 |
+| af87723 | 7. Conflitto sulla versione vigente e dati assenti da un estratto | 07 |
+| 95b5956, d13f69f | 8. Posti per i dati dell'utente e cifre nei campi numerici | 02-10 |
+| 62cc093 | 9. Validatore dell'oggetto di dominio e regole per skill | dominio, `scopo-prova` |
+| 8b43495 | 10. Difetti dell'agente e dei casi di prova | 09 |
+
+### Ri-validazione delle schede della prova
+Le dieci schede, non modificate, sono state ri-validate con lo schema e le invarianti corretti (`validate-report.mjs --repo`, con l'oggetto di dominio dove presente): rapporto 8/10 PASS; rapporto e dominio 3/10 PASS.
+Schede che non passano: 02 (fonte citata DA_CONFERMARE; matrice fuori schema); 03, 04, 09 (matrice senza schema al momento della prova); 05 (`policyProposal` nel dominio); 07 (NON_APPLICABILE per criteri non incollati; ancore fuori schema); 10 (`publicPackage`/`reservedPackage`/`accessibility`). Dettagli in `REVALIDATION-training-skills.md` della prova.
+
+I casi corretti (SKILL.md, Atteso o Messaggio) vanno rieseguiti con un agente isolato prima di dichiarare un nuovo risultato.

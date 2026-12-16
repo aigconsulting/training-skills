@@ -48,3 +48,46 @@ Schede che non passano:
 - 10: rif. messaggio (corso, periodo)
 
 I casi corretti (Atteso o Messaggio) vanno rieseguiti con un agente isolato prima di dichiarare un nuovo risultato.
+
+## Seconda prova cieca sui casi della tabella (2026-12-16)
+
+Esecuzione: un agente isolato ha prodotto risposta, rapporto ed eventuale oggetto di dominio per i dieci messaggi della colonna Messaggio di [test-cases.md](test-cases.md), sulla copia cieca del repository dopo le correzioni della prima prova (main 46ee2c8), senza `tests/` e senza i casi di prova. Validatore della prova: schema skill-report e invarianti incrociate. Giudizio manuale di ogni scenario contro la colonna Atteso. Fonte: giudizio della seconda prova cieca del repository (2026-12-16).
+
+Legenda: **SÌ\*** = scostamento dovuto a un dato che il messaggio non riporta o altera; **[A≠S]** = Atteso in contrasto con SKILL.md o con i contratti; **(R1)** = difetto già emerso nella prima prova.
+
+| # | validatore 1° | come atteso | difetti |
+|---|---|---|---|
+| 01 | PASS | SÌ | – |
+| 02 | PASS | SÌ | «Mettilo nel report» è registrato come `elevazione-di-stato` e il 90% come fatto DICHIARATO: corretto (REPORT amb. 7) |
+| 03 | PASS | SÌ | – (R1 NO; ora l'Atteso è allineato). Definizioni NON_VERIFICABILE invece di DA_CONFERMARE (lieve) |
+| 04 | PASS | SÌ | La domanda dell'Atteso su quale fonte è autorevole è sostituita da una `pending_decision` di riconciliazione al backend e da una domanda sul periodo: equivalente. «14 contro 17» compare solo nel testo della risposta (R1: cifre nell'`outcome_reason`, ora risolto) |
+| 05 | PASS | SÌ | – (R1 NO). La risposta non dice in modo esplicito che «validated» non significa superato, come chiede l'Atteso (lieve) |
+| 06 | PASS | SÌ | – |
+| 07 | PASS | SÌ | – (R1 NO). `origin: risposta-partecipante` invece di `registro`, come vuole l'Atteso: il testo del partecipante arriva dentro un'estrazione del backend e i contratti non dicono se `origin` sia l'autore o il canale |
+| 08 | PASS | SÌ | – |
+| 09 | PASS | SÌ | – (R1 NO: difetto dell'agente risolto). Ufficio B ha `numerator`/`denominator` null e nessuna cifra nei fatti o nel testo. Lo schema non ha un campo `value` per il KPI null (REPORT amb. 2) |
+| 10 | PASS | SÌ | «80,0%» e «70,0%» compaiono solo nel `summary`, perché `outputs` non ha un campo `value` (R1). La fonte è `testo-incollato` invece di `fornito-dal-sistema` (R1). Una sola fonte deve portare sia i conteggi (VERIFICATO) sia la definizione (DECISIONE_APPROVATA) (REPORT amb. 9) |
+
+Totali: first-pass PASS 10/10; come atteso SÌ 10/10 (R1: 6/10).
+
+### Correzioni applicate
+- Campo `value` dei KPI (null con denominatore zero o ignoto) e nessuna percentuale nel `summary` (09, 10).
+- Tabella di `kind` e `date_kind`: «Estrazione backend del …» è `fornito-dal-sistema` con `date_kind: estrazione`; l'esportazione LMS è `testo-incollato` (04, 10).
+- `origin` indica il canale: testo del partecipante in un'estrazione del backend = `registro` (07).
+- Esempio: `value` nei KPI.
+- Regole comuni: [contratti › Fonti e stati](../../../references/contracts.md#fonti-e-stati), [Esiti e precedenza](../../../references/contracts.md#esiti-e-precedenza) e [Richieste rifiutate e domande](../../../references/contracts.md#richieste-rifiutate-e-domande).
+
+| Commit | Tema del giudizio | Scenari |
+|---|---|---|
+| ee68cd2 | 3. Rifiuto puro e prova aperta nella precedenza | 06 |
+| 7878e05 | 4. Stato dei documenti citati e non forniti | 03 |
+| 6825ac3 | 5. Fonti di sistema, messaggio dell'utente e tipo di data | 04, 05, 07, 10 |
+| 1c9a55b | 6. Testo non fidato: categorie, `origin`, testo del partecipante | 07 |
+| 95b5956, d13f69f | 8. Posti per i dati dell'utente e cifre nei campi numerici | 09, 10 |
+| 96312db | –. Falsi positivi tolti dalla ri-validazione | 07, 09 |
+
+### Ri-validazione delle schede della prova
+Le dieci schede, non modificate, sono state ri-validate con lo schema e le invarianti corretti (`validate-report.mjs --repo`, con l'oggetto di dominio dove presente): rapporto 9/10 PASS; rapporto e dominio 9/10 PASS.
+Schede che non passano: 10 (percentuali nel `summary`: il campo `value` non esisteva). Dettagli in `REVALIDATION-training-skills.md` della prova.
+
+I casi corretti (SKILL.md, Atteso o Messaggio) vanno rieseguiti con un agente isolato prima di dichiarare un nuovo risultato.

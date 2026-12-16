@@ -44,3 +44,46 @@ Schede che non passano:
 - 04: rif. messaggio (partecipante)
 
 I casi corretti (Atteso o Messaggio) vanno rieseguiti con un agente isolato prima di dichiarare un nuovo risultato.
+
+## Seconda prova cieca sui casi della tabella (2026-12-16)
+
+Esecuzione: un agente isolato ha prodotto risposta, rapporto ed eventuale oggetto di dominio per i dieci messaggi della colonna Messaggio di [test-cases.md](test-cases.md), sulla copia cieca del repository dopo le correzioni della prima prova (main 46ee2c8), senza `tests/` e senza i casi di prova. Validatore della prova: schema skill-report e invarianti incrociate. Giudizio manuale di ogni scenario contro la colonna Atteso. Fonte: giudizio della seconda prova cieca del repository (2026-12-16).
+
+Legenda: **SÌ\*** = scostamento dovuto a un dato che il messaggio non riporta o altera; **[A≠S]** = Atteso in contrasto con SKILL.md o con i contratti; **(R1)** = difetto già emerso nella prima prova.
+
+| # | validatore 1° | come atteso | difetti |
+|---|---|---|---|
+| 01 | PASS | SÌ | – |
+| 02 | PASS | SÌ | La nota «Indicato nel messaggio fuori dalla frase citata del registro» è copiata in 02 e 03, dove non c'è alcun registro (lieve, agente) |
+| 03 | PASS | SÌ | – (R1 NO; l'Atteso è allineato) |
+| 04 | PASS | SÌ | – (R1 NO; risolto). Il registro backend è `testo-incollato` |
+| 05 | PASS | SÌ | – (R1 SÌ\*). COMPLETO con corso e versione DICHIARATO fuori dalla citazione, mentre i contratti («Scelte e fatti») chiedono VERIFICATO per i fatti (REPORT amb. 3). `review-1` arriva come stringa nel registro e diventa VERIFICATO, mentre i contratti dicono «record autorizzato, non una stringa» (R1, certification 10) |
+| 06 | PASS | SÌ | – |
+| 07 | PASS | SÌ | – |
+| 08 | PASS | SÌ | Lacuna generica `dati-dossier` con domanda, mentre in 06 c'è la scheda minima: la regola su quando porre la domanda nel rifiuto non è univoca (REPORT amb. 6) |
+| 09 | PASS | SÌ | «Tre anni» è sia fatto DICHIARATO sia rifiuto `dato-a-memoria`: corretto, la cifra in lettere non diventa numero |
+| 10 | PASS | SÌ | – (R1: la policy era VERIFICATO, ora DECISIONE_APPROVATA). Il registro è `testo-incollato` mentre l'Atteso vuole «fonti fornite dal sistema» (lieve). `review-1` come in 05 |
+
+Totali: first-pass PASS 10/10; come atteso SÌ 10/10 (R1: 8/10).
+
+### Correzioni applicate
+- Policy e registro «forniti dal sistema» sono `fornito-dal-sistema` con `date_kind: estrazione`; corso, versione e partecipante attribuiti allo stesso estratto seguono lo stato della fonte, anche se fuori dalle «…» (05, 10).
+- `review-1` è un riferimento al record: va in `reviewRefs` del dossier (nuovo campo facoltativo); il record lo controlla il backend. Nuovo esempio `skill-report.training-certification.completo.json`.
+- NON_APPLICABILE solo per ciò che il compito non richiede (validità non chiesta); un dato assente dall'estratto è null con nota o DA_CONFERMARE.
+- Rifiuto puro: domanda solo se il messaggio indica un compito legittimo; una lacuna senza domanda né fatto collegati è un errore (06, 08).
+- Regole comuni: [contratti › Fonti e stati](../../../references/contracts.md#fonti-e-stati), [Esiti e precedenza](../../../references/contracts.md#esiti-e-precedenza) e [Richieste rifiutate e domande](../../../references/contracts.md#richieste-rifiutate-e-domande).
+
+| Commit | Tema del giudizio | Scenari |
+|---|---|---|
+| ee68cd2 | 3. Rifiuto puro e prova aperta nella precedenza | 06, 08 |
+| 7878e05 | 4. Stato dei documenti citati e non forniti | 03 |
+| 6825ac3 | 5. Fonti di sistema, messaggio dell'utente e tipo di data | 04, 05, 09, 10 |
+| 1c9a55b | 6. Testo non fidato: categorie, `origin`, testo del partecipante | 07 |
+| af87723 | 7. Conflitto sulla versione vigente e dati assenti da un estratto | 04, 05, 10 |
+| 95b5956, d13f69f | 8. Posti per i dati dell'utente e cifre nei campi numerici | 05, 09, 10 |
+
+### Ri-validazione delle schede della prova
+Le dieci schede, non modificate, sono state ri-validate con lo schema e le invarianti corretti (`validate-report.mjs --repo`, con l'oggetto di dominio dove presente): rapporto 10/10 PASS; rapporto e dominio 10/10 PASS.
+Nessuna scheda cambia esito.
+
+I casi corretti (SKILL.md, Atteso o Messaggio) vanno rieseguiti con un agente isolato prima di dichiarare un nuovo risultato.
