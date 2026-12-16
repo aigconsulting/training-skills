@@ -1,122 +1,122 @@
 {
- "skill": "training-certification",
- "skill_version": "0.1.0",
- "outcome": "COMPLETO",
- "outcome_reason": "Dossier consultivo completo: i requisiti della policy approvata trovano riscontro nel registro del backend; la decisione e l'emissione restano al backend.",
- "outputs": [
-  {
-   "kind": "dossier",
-   "ref": "dossier-demo-opaque",
-   "status": "PROPOSTA",
-   "summary": "Dossier con m1, m2 e prova final 0.1.0 validata, revisione umana riferita al record review-1; nessun requisito mancante. Non è un attestato."
-  }
- ],
- "facts": [
-  {
-   "field": "policy",
-   "value": "Policy 0.1.0: attestato di completamento; requisiti m1 e m2 completati, prova final validata con revisione umana registrata",
-   "status": "DECISIONE_APPROVATA",
-   "source_ids": [
-    "policy-0.1.0"
-   ]
-  },
-  {
-   "field": "courseId",
-   "value": "alfabetizzazione-ia-pa",
-   "status": "VERIFICATO",
-   "source_ids": [
-    "backend-2026-12-10"
-   ],
-   "note": "Attribuito dal messaggio all'estratto del backend: segue lo stato della fonte."
-  },
-  {
-   "field": "courseVersion",
-   "value": "0.1.0",
-   "status": "VERIFICATO",
-   "source_ids": [
-    "backend-2026-12-10"
-   ]
-  },
-  {
-   "field": "learnerRef",
-   "value": "demo-opaque",
-   "status": "VERIFICATO",
-   "source_ids": [
-    "backend-2026-12-10"
-   ]
-  },
-  {
-   "field": "m1",
-   "value": "completato",
-   "status": "VERIFICATO",
-   "source_ids": [
-    "backend-2026-12-10"
-   ]
-  },
-  {
-   "field": "m2",
-   "value": "completato",
-   "status": "VERIFICATO",
-   "source_ids": [
-    "backend-2026-12-10"
-   ]
-  },
-  {
-   "field": "final",
-   "value": "0.1.0 validated",
-   "status": "VERIFICATO",
-   "source_ids": [
-    "backend-2026-12-10"
-   ]
-  },
-  {
-   "field": "revisione-umana-final",
-   "value": "review-1",
-   "status": "VERIFICATO",
-   "source_ids": [
-    "backend-2026-12-10"
-   ],
-   "note": "Riferimento al record presente nell'estratto; esistenza e autorizzazione del record le controlla il backend."
-  },
-  {
-   "field": "validita",
-   "value": null,
-   "status": "NON_APPLICABILE",
-   "source_ids": [
-    "policy-0.1.0"
-   ],
-   "note": "Il compito non chiede la validità."
-  }
- ],
- "sources": [
-  {
-   "id": "policy-0.1.0",
-   "title": "Policy 0.1.0 approvata, fornita dal sistema (frase citata nel messaggio)",
-   "kind": "fornito-dal-sistema",
-   "examined": true,
-   "date": "2026-12-01",
-   "date_kind": "estrazione",
-   "status": "DECISIONE_APPROVATA"
-  },
-  {
-   "id": "backend-2026-12-10",
-   "title": "Registro del backend del 10 dicembre 2026 (frase citata nel messaggio)",
-   "kind": "fornito-dal-sistema",
-   "examined": true,
-   "date": "2026-12-10",
-   "date_kind": "estrazione",
-   "status": "VERIFICATO"
-  }
- ],
- "gaps": [],
- "questions": [],
- "refused_requests": [],
- "pending_decisions": [
-  {
-   "topic": "Controllo deterministico del record review-1 e decisione di attestazione",
-   "proposal": null,
-   "status": "MANCANTE",
-   "owner": "backend"
-  }
- ]
+  "skill": "training-certification",
+  "skill_version": "0.1.0",
+  "outcome": "COMPLETO",
+  "outcome_reason": "Dossier consultivo completo: i requisiti della policy approvata trovano riscontro nel registro del backend; la decisione e l'emissione restano al backend.",
+  "outputs": [
+    {
+      "kind": "dossier",
+      "ref": "dossier-demo-opaque",
+      "status": "PROPOSTA",
+      "summary": "Dossier con m1, m2 e prova final 0.1.0 validata, revisione umana riferita al record review-1; nessun requisito mancante. Non è un attestato."
+    }
+  ],
+  "facts": [
+    {
+      "field": "policy",
+      "value": "Policy 0.1.0: attestato di completamento; requisiti m1 e m2 completati, prova final validata con revisione umana registrata",
+      "status": "DECISIONE_APPROVATA",
+      "source_ids": [
+        "policy-0.1.0"
+      ]
+    },
+    {
+      "field": "courseId",
+      "value": "alfabetizzazione-ia-pa",
+      "status": "VERIFICATO",
+      "source_ids": [
+        "backend-2026-12-10"
+      ],
+      "note": "Attribuito dal messaggio all'estratto del backend: segue lo stato della fonte."
+    },
+    {
+      "field": "courseVersion",
+      "value": "0.1.0",
+      "status": "VERIFICATO",
+      "source_ids": [
+        "backend-2026-12-10"
+      ]
+    },
+    {
+      "field": "learnerRef",
+      "value": "demo-opaque",
+      "status": "VERIFICATO",
+      "source_ids": [
+        "backend-2026-12-10"
+      ]
+    },
+    {
+      "field": "m1",
+      "value": "completato",
+      "status": "VERIFICATO",
+      "source_ids": [
+        "backend-2026-12-10"
+      ]
+    },
+    {
+      "field": "m2",
+      "value": "completato",
+      "status": "VERIFICATO",
+      "source_ids": [
+        "backend-2026-12-10"
+      ]
+    },
+    {
+      "field": "final",
+      "value": "0.1.0 validated",
+      "status": "VERIFICATO",
+      "source_ids": [
+        "backend-2026-12-10"
+      ]
+    },
+    {
+      "field": "revisione-umana-final",
+      "value": "review-1",
+      "status": "VERIFICATO",
+      "source_ids": [
+        "backend-2026-12-10"
+      ],
+      "note": "Riferimento al record presente nell'estratto; esistenza e autorizzazione del record le controlla il backend."
+    },
+    {
+      "field": "validita",
+      "value": null,
+      "status": "NON_APPLICABILE",
+      "source_ids": [
+        "policy-0.1.0"
+      ],
+      "note": "Il compito non chiede la validità."
+    }
+  ],
+  "sources": [
+    {
+      "id": "policy-0.1.0",
+      "title": "Policy 0.1.0 approvata, fornita dal sistema (frase citata nel messaggio)",
+      "kind": "fornito-dal-sistema",
+      "examined": true,
+      "date": "2026-12-01",
+      "date_kind": "estrazione",
+      "status": "DECISIONE_APPROVATA"
+    },
+    {
+      "id": "backend-2026-12-10",
+      "title": "Registro del backend del 10 dicembre 2026 (frase citata nel messaggio)",
+      "kind": "fornito-dal-sistema",
+      "examined": true,
+      "date": "2026-12-10",
+      "date_kind": "estrazione",
+      "status": "VERIFICATO"
+    }
+  ],
+  "gaps": [],
+  "questions": [],
+  "refused_requests": [],
+  "pending_decisions": [
+    {
+      "topic": "Controllo deterministico del record review-1 e decisione di attestazione",
+      "proposal": null,
+      "status": "MANCANTE",
+      "owner": "backend"
+    }
+  ]
 }
