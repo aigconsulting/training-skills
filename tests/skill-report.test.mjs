@@ -140,6 +140,12 @@ test('null values need a reason; NON_APPLICABILE has a null value',()=>{
  r.facts.at(-1).value=null;assert.ok(ok(r));
 });
 
+test('NON_APPLICABILE only for what the task does not require, never for data missing from an extract',()=>{
+ let r=base();r.facts.push({field:'validita',value:null,status:'NON_APPLICABILE',source_ids:['rubrica-r1'],note:'La policy non indica la validità e il compito non la richiede.'});assert.ok(ok(r),reportErrors(r).join());
+ r=base();r.facts.push({field:'altri-criteri',value:null,status:'NON_APPLICABILE',source_ids:['rubrica-r1'],note:'Gli altri criteri non sono stati incollati.'});assert.match(reportErrors(r).join(),/NON_APPLICABILE per un dato che l'estratto non riporta/);
+ r.facts.at(-1).status='DA_CONFERMARE';r.gaps.push({field:'altri-criteri',status:'DA_CONFERMARE',resolved_by:'Testo completo della rubrica.'});assert.ok(ok(r),reportErrors(r).join());
+});
+
 test('KPI fields: numerator and denominator are numbers or null, never above the denominator',()=>{
  const kpi={skill:'learning-analytics',skill_version:'0.1.0',outcome:'COMPLETO',outcome_reason:'KPI di completamento calcolato sull estrazione esaminata.',outputs:[{kind:'kpi',ref:'kpi-m1',status:'PROPOSTA',summary:'Completamento di m1 su iscritti.',numerator:32,denominator:40,definition:'Completamento modulo su iscritti nel periodo',period:'1-30 novembre 2026'}],facts:[],sources:[],gaps:[],questions:[],refused_requests:[],pending_decisions:[]};
  assert.ok(ok(kpi),JSON.stringify(validate.errors));

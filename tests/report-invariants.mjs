@@ -57,6 +57,7 @@ export function reportErrors(report){
   if(f.status==='CONFLITTO_FONTI'&&!f.source_ids.some(id=>sources.get(id)?.examined))errors.push(`${f.field}: CONFLITTO_FONTI senza testo esaminato`);
   if(f.status==='DICHIARATO'&&f.source_ids.length===0)errors.push(`${f.field}: DICHIARATO senza riferimento al messaggio o al documento citato`);
   if(f.value===null&&!f.note&&!open.has(f.field))errors.push(`${f.field}: valore null senza motivo (note o lacuna)`);
+  if(f.status==='NON_APPLICABILE'&&/non (sono |è )?(stat[aoie] )?(incollat|fornit|riportat)|non (lo |la |li |le )?riport/i.test(f.note??'')&&!/non (è |sono )?(stat[aoie] )?(richiest|chiest)|non (serve|servono|richied)/i.test(f.note??''))errors.push(`${f.field}: NON_APPLICABILE per un dato che l'estratto non riporta (va null con note o DA_CONFERMARE)`);
  }
  for(const q of report.questions)if(!open.has(q.field))errors.push(`domanda su dato non aperto: ${q.field}`);
  // Contenuto di un documento citato e non fornito: fatto null DA_CONFERMARE con lacuna sullo stesso campo.
