@@ -136,6 +136,19 @@
               }
             ]
           },
+          "value": {
+            "description": "Valore del KPI in percentuale (numeratore/denominatore x 100, arrotondato solo per la visualizzazione, al più un decimale); null se il denominatore è zero o ignoto o il dato non si mostra.",
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "definition": {
             "$ref": "#/$defs/text"
           },
@@ -147,6 +160,34 @@
           "kind",
           "status",
           "summary"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "denominator": {
+                  "anyOf": [
+                    {
+                      "const": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "denominator"
+              ]
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "type": "null"
+                }
+              }
+            }
+          }
         ]
       }
     },
@@ -612,7 +653,8 @@
             "enum": [
               "PROPOSTA",
               "IPOTESI",
-              "MANCANTE"
+              "MANCANTE",
+              "CONFLITTO_FONTI"
             ]
           },
           "owner": {

@@ -20,10 +20,22 @@ test('all eight Agent Skills have discoverable metadata and matching names',()=>
  }
 });
 test('all draft examples validate; source references and objectives resolve',()=>{
- for(const n of ['course','assessment','rubric','evaluation','progress','adaptive-recommendation','dossier','orchestration']){const validate=validators[n];assert.ok(validate(read('examples/'+n+'.json')),JSON.stringify(validate.errors))}
+ for(const n of ['course','assessment','rubric','evaluation','progress','adaptive-recommendation','dossier','orchestration','coverage-matrix','public-assessment','item-explanations']){const validate=validators[n];assert.ok(validate(read('examples/'+n+'.json')),JSON.stringify(validate.errors))}
  const c=read('examples/course.json'),a=read('examples/assessment.json'),r=read('examples/rubric.json');
  for(const m of c.modules){assert.ok(m.objectiveIds.every(id=>c.objectives.some(o=>o.id===id)));assert.ok(m.prerequisiteIds.every(id=>c.modules.some(x=>x.id===id)))}
  for(const i of a.items){assert.ok(i.objectiveIds.every(id=>c.objectives.some(o=>o.id===id)));assert.ok(i.sourceRefs.every(id=>c.modules.some(m=>m.sourceRefs.includes(id))));if(i.type==='single-choice')assert.equal(i.options.filter(o=>o.id===i.correctOptionId).length,1);else assert.equal(i.rubricId,r.id)}
+});
+test('public package without keys, reserved package with keys and explanations, coverage matrix with identifiers only',()=>{
+ const a=read('examples/assessment.json'),pub=read('examples/public-assessment.json'),ex=read('examples/item-explanations.json');
+ assert.deepEqual(pub.items.map(i=>i.id),a.items.map(i=>i.id));
+ const withKey=structuredClone(pub);withKey.items[0].correctOptionId='a';assert.equal(validators['public-assessment'](withKey),false,'chiave nel pacchetto pubblico');
+ const withRubric=structuredClone(pub);withRubric.items[1].rubricId='r1';assert.equal(validators['public-assessment'](withRubric),false,'rubrica nel pacchetto pubblico');
+ assert.ok(ex.explanations.every(e=>a.items.some(i=>i.id===e.itemId)));const ex2=structuredClone(ex);ex2.reserved=false;assert.equal(validators['item-explanations'](ex2),false);
+ const m=read('examples/coverage-matrix.json');assert.ok(m.rows.every(r=>a.items.some(i=>r.itemIds.includes(i.id))));
+ const only={id:'blueprint',courseId:null,courseVersion:null,purpose:null,status:'draft',rows:[{objectiveId:'o1',objectiveText:null,moduleIds:[],itemIds:[],evidence:null,format:null,sourceRefs:[]}]};
+ assert.ok(validators['coverage-matrix'](only),'matrice con i soli identificativi');
+ only.status='approved';assert.equal(validators['coverage-matrix'](only),false);
+ only.status='draft';only.rows=[];assert.equal(validators['coverage-matrix'](only),false);
 });
 test('invalid structures fail closed',()=>{
  const a=read('examples/assessment.json');delete a.items[0].correctOptionId;assert.equal(validators.assessment(a),false);

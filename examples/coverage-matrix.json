@@ -1,0 +1,41 @@
+{
+  "id": "blueprint-o1-o2",
+  "courseId": "alfabetizzazione-ia-pa",
+  "courseVersion": "0.1.0",
+  "purpose": "summative",
+  "status": "draft",
+  "rows": [
+    {
+      "objectiveId": "o1",
+      "objectiveText": null,
+      "moduleIds": [
+        "m1"
+      ],
+      "itemIds": [
+        "i1"
+      ],
+      "evidence": "Scelta della verifica corretta su fonte autorevole",
+      "format": "single-choice",
+      "cognitiveLevel": null,
+      "sourceRefs": [
+        "demo-notes-1"
+      ]
+    },
+    {
+      "objectiveId": "o2",
+      "objectiveText": null,
+      "moduleIds": [
+        "m2"
+      ],
+      "itemIds": [
+        "i2"
+      ],
+      "evidence": "Descrizione di due controlli prima dell'uso",
+      "format": "open",
+      "cognitiveLevel": null,
+      "sourceRefs": [
+        "demo-notes-2"
+      ]
+    }
+  ]
+}

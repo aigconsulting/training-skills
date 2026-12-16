@@ -86,6 +86,10 @@ export function reportErrors(report){
  if(report.outputs.some(o=>o.kind==='evaluation')&&!owners.has('revisore-umano'))errors.push('learning-evaluation: convalida umana non in pending_decisions');
  for(const o of report.outputs){
   if(Number.isInteger(o.numerator)&&Number.isInteger(o.denominator)&&o.numerator>o.denominator)errors.push(`kpi ${o.ref??''}: numeratore maggiore del denominatore`);
+  // Il valore del KPI sta in `value`, coerente con numeratore e denominatore; mai percentuali nel testo.
+  if(typeof o.value==='number'&&Number.isInteger(o.numerator)&&Number.isInteger(o.denominator)&&o.denominator>0&&Math.abs(o.value-100*o.numerator/o.denominator)>0.05+1e-9)errors.push(`kpi ${o.ref??''}: value non coerente con numeratore e denominatore`);
+  if(typeof o.value==='number'&&!(Number.isInteger(o.numerator)&&Number.isInteger(o.denominator)))errors.push(`kpi ${o.ref??''}: value senza numeratore e denominatore`);
+  if(o.kind==='kpi'&&/\d+(?:[.,]\d+)?\s?%/.test(o.summary))errors.push(`kpi ${o.ref??''}: percentuale nel summary (va nel campo value)`);
  }
  errors.push(...forbiddenContent(report));
  return errors;

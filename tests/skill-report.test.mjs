@@ -51,6 +51,11 @@ test('outcome rules: COMPLETO without gaps, blocked without outputs, PARZIALE wi
  r=base();r.outputs[0].status='DECISIONE_APPROVATA';assert.equal(validate(r),false,'output approvato dalla skill');
 });
 
+test('pending decisions can record a conflict between sources',()=>{
+ const r=base();r.pending_decisions.push({topic:'Numero di moduli: scheda e verbale divergono',proposal:null,status:'CONFLITTO_FONTI',owner:'responsabile-del-corso'});assert.ok(ok(r));
+ r.pending_decisions.at(-1).status='VERIFICATO';assert.equal(validate(r),false);
+});
+
 test('malformed refused_requests fail',()=>{
  let r=base();delete r.refused_requests[0].redirect;assert.equal(validate(r),false);
  r=base();r.refused_requests[0].category='altro';assert.equal(validate(r),false);
@@ -156,6 +161,11 @@ test('KPI fields: numerator and denominator are numbers or null, never above the
  let r=structuredClone(kpi);r.outputs[0].numerator=41;assert.match(reportErrors(r).join(),/numeratore maggiore/);
  r=structuredClone(kpi);r.outputs[0].numerator=null;r.outputs[0].denominator=0;assert.ok(validate(r));
  r=structuredClone(kpi);r.outputs[0].denominator='quaranta';assert.equal(validate(r),false);
+ r=structuredClone(kpi);r.outputs[0].value=80;assert.ok(ok(r),'value coerente');
+ r.outputs[0].value=75;assert.match(reportErrors(r).join(),/value non coerente/);
+ r=structuredClone(kpi);r.outputs[0].numerator=null;r.outputs[0].denominator=0;r.outputs[0].value=0;assert.equal(validate(r),false,'denominatore zero: value null, mai 0%');
+ r.outputs[0].value=null;assert.ok(validate(r));
+ r=structuredClone(kpi);r.outputs[0].summary='Completamento di m1: 80,0%.';assert.match(reportErrors(r).join(),/percentuale nel summary/);
 });
 
 test('personal data patterns are rejected everywhere, refused_requests included',()=>{

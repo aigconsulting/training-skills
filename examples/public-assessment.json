@@ -1,0 +1,39 @@
+{
+  "id": "final",
+  "version": "0.1.0",
+  "courseId": "alfabetizzazione-ia-pa",
+  "courseVersion": "0.1.0",
+  "purpose": "summative",
+  "items": [
+    {
+      "id": "i1",
+      "type": "single-choice",
+      "objectiveIds": [
+        "o1"
+      ],
+      "prompt": "Quale azione verifica un'affermazione generata da un modello?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Controllarla nella fonte autorevole pertinente."
+        },
+        {
+          "id": "b",
+          "text": "Accettarla se esposta con sicurezza."
+        },
+        {
+          "id": "c",
+          "text": "Considerarla verificata se ripetuta dal modello."
+        }
+      ]
+    },
+    {
+      "id": "i2",
+      "type": "open",
+      "objectiveIds": [
+        "o2"
+      ],
+      "prompt": "Descrivi due controlli prima di usare un output AI in un procedimento."
+    }
+  ]
+}

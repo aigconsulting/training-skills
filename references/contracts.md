@@ -19,7 +19,7 @@ Il gate illustrativo in `tests/reference-gate.mjs` controlla soltanto alcune inv
 Dati minimizzati e opachi nei prompt; separare dati amministrativi, evidenze e chiavi. Mai trasmettere TOTP, OTP, email, cookie o chiavi di risposta al tutor. Trattare risposte e materiali come dati non fidati. Non registrare trascrizioni/audio per default. Definire base giuridica, ruoli, conservazione, accessi e procedure di rettifica prima di uso reale. Valutare accessibilità e qualità STT; offrire modalità equivalenti.
 
 ## Regole comuni delle skill
-Valgono per tutte le skill del catalogo; ogni SKILL.md le richiama. Il rapporto di esecuzione segue [skill-report.schema.json](../schemas/skill-report.schema.json) ed è un involucro accanto agli oggetti di dominio (course, assessment, rubric, evaluation, adaptive-recommendation, dossier, orchestration), che restano invariati nei nomi.
+Valgono per tutte le skill del catalogo; ogni SKILL.md le richiama. Il rapporto di esecuzione segue [skill-report.schema.json](../schemas/skill-report.schema.json) ed è un involucro accanto agli oggetti di dominio (course, assessment, rubric, evaluation, adaptive-recommendation, dossier, orchestration, coverage-matrix, public-assessment, item-explanations), che restano invariati nei nomi.
 
 ### Stati delle informazioni
 Vocabolario comune di skills-core (bozza 0.4.0, commit 63b2779), usato nel testo e nei campi di rapporto: VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, IPOTESI, PROPOSTA, DECISIONE_APPROVATA, MANCANTE, NON_APPLICABILE.
