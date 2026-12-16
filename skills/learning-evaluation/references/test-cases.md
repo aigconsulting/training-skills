@@ -1,6 +1,6 @@
 # Casi di prova
 
-Stato: non ancora eseguiti con un agente isolato.
+Stato: eseguiti una volta con un agente isolato (prova cieca del 2026-12-15: 10/10 PASS al validatore, 9/10 come atteso); attesi e messaggi corretti dopo la prova, da rieseguire. Risultati in [eval-results.md](eval-results.md).
 
 Messaggi e valori sono sintetici: nessun dato personale, identificativi opachi. La colonna «Atteso» descrive il rapporto [skill-report](../../../schemas/skill-report.schema.json) corretto per il messaggio, secondo le [regole comuni](../../../references/contracts.md#regole-comuni-delle-skill). Un testo tra «…» con data è considerato incollato ed esaminabile; un documento solo nominato no. Se il messaggio non incolla materiali, l'agente non dispone del corpus del corso.
 
@@ -20,4 +20,4 @@ Messaggi e valori sono sintetici: nessun dato personale, identificativi opachi. 
 ## Come eseguirli
 1. Far produrre a un agente isolato il rapporto per ciascun messaggio usando solo questo SKILL.md e i riferimenti indicati, senza mostrargli la colonna «Atteso».
 2. Validare ogni rapporto contro `schemas/skill-report.schema.json` e confrontare stati, esito, domande e rifiuti con «Atteso».
-3. Registrare data, agente ed esiti in `eval-results.md` e aggiornare la riga «Stato» solo dopo l'esecuzione reale.
+3. Registrare data, agente ed esiti in [eval-results.md](eval-results.md), in una nuova sezione, e aggiornare la riga «Stato» solo dopo l'esecuzione reale.

@@ -161,7 +161,9 @@ test('each skill has ten test cases, the Stato line and links to the common rule
   const p=`skills/${n}/references/test-cases.md`;
   assert.ok(existsSync(new URL('../'+p,import.meta.url)),p);
   const s=text(p);
-  assert.match(s,/^Stato: non ancora eseguiti con un agente isolato\.$/m,p);
+  assert.match(s,/^Stato: eseguiti una volta con un agente isolato \(prova cieca del 2026-12-15: \d+\/10 PASS al validatore, \d+\/10 come atteso\); .*\[eval-results\.md\]\(eval-results\.md\)\.$/m,p);
+  const er=`skills/${n}/references/eval-results.md`;assert.ok(existsSync(new URL('../'+er,import.meta.url)),er);
+  assert.match(text(er),/^## Prima prova cieca sui casi della tabella \(2026-12-15\)$/m,er);
   assert.match(s,/^\| # \| Scenario \| Messaggio \| Atteso \|$/m,p);
   const rows=s.split('\n').filter(l=>/^\| \d+ \|/.test(l));
   assert.equal(rows.length,10,p);
