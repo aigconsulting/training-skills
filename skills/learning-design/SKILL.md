@@ -8,6 +8,8 @@ metadata:
 
 # learning-design
 
+Regole comuni (stati, esiti, richieste rifiutate, dati): [contratti › Regole comuni delle skill](../../references/contracts.md#regole-comuni-delle-skill).
+
 ## Input
 Destinatari, contesto professionale, esigenze, durata indicativa, fonti, prerequisiti, lingua e accessibilità. Non dedurre livello o disabilità dal comportamento.
 
@@ -20,4 +22,9 @@ Destinatari, contesto professionale, esigenze, durata indicativa, fonti, prerequ
 6. Segnalare riferimenti obsoleti o assenti e dipendenze; evitare fonti inventate.
 
 ## Output
-Bozza conforme a [course.schema.json](../../schemas/course.schema.json); matrice obiettivo-modulo-evidenza; motivazione delle scelte e controlli di copertura. Una revisione sostanziale genera una nuova versione, senza alterare retroattivamente i risultati storici. Non approvare il corso.
+1. Bozza conforme a [course.schema.json](../../schemas/course.schema.json) (`status: draft`); matrice obiettivo-modulo-evidenza; motivazione delle scelte e controlli di copertura.
+2. Rapporto [skill-report](../../schemas/skill-report.schema.json) con `skill: learning-design`: bozza in `outputs` come PROPOSTA; durata e criteri di completamento in `pending_decisions` (owner `responsabile-del-corso`); ore o crediti richiesti da norme solo da testo esaminato.
+3. Esito BLOCCATO_DA_DATI senza destinatari o obiettivi; PARZIALE se mancano fonti o decisioni; COMPLETO solo con copertura totale e fonti esaminate.
+4. Una revisione sostanziale genera una nuova versione, senza alterare retroattivamente i risultati storici. Non approvare il corso.
+
+Casi di prova: [references/test-cases.md](references/test-cases.md).

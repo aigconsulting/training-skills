@@ -8,6 +8,8 @@ metadata:
 
 # learning-analytics
 
+Regole comuni (stati, esiti, richieste rifiutate, dati): [contratti › Regole comuni delle skill](../../references/contracts.md#regole-comuni-delle-skill).
+
 ## Input
 Eventi verificati dal backend, versione del corso, finestra temporale, definizioni KPI, autorizzazione e perimetro di accesso.
 
@@ -20,4 +22,9 @@ Eventi verificati dal backend, versione del corso, finestra temporale, definizio
 6. Segnalare limiti, denominatori zero, dati mancanti, e proporre azioni non dispositive.
 
 ## Output
-KPI con numeratore, denominatore, definizione, periodo e versioni; evidenze e raccomandazioni. Non alterare eventi, classificare persone per idoneità professionale o esporre dati di altri partecipanti.
+1. KPI con numeratore, denominatore, definizione, periodo e versioni; evidenze e raccomandazioni.
+2. Rapporto [skill-report](../../schemas/skill-report.schema.json) con `skill: learning-analytics`: KPI in `outputs` (`kpi`); conteggi del backend VERIFICATO solo con data di estrazione; denominatore ignoto o zero = valore null e lacuna, mai 0.
+3. Esito BLOCCATO_DA_DATI senza eventi o definizioni KPI; PARZIALE con dati mancanti o gruppi troppo piccoli per essere mostrati.
+4. Non alterare eventi, classificare persone per idoneità professionale o esporre dati di altri partecipanti (`refused_requests`).
+
+Casi di prova: [references/test-cases.md](references/test-cases.md).
