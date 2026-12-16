@@ -21,9 +21,16 @@ Obiettivi, prerequisiti e policy immutabili durante il tentativo; evidenze recen
 5. Mantenere libertà di navigazione e accessibilità secondo policy. Non modificare soglie, criteri, accessi o percorso obbligatorio tramite profilazione automatica.
 
 ## Output
-1. Per obiettivo: evidenceRefs, gap, certainty (sufficient/insufficient), recommendation, rationale, optionalPractice. Nessuna etichetta personale permanente.
-2. Rapporto [skill-report](../../schemas/skill-report.schema.json) con `skill: adaptive-learning`: raccomandazioni in `outputs` come PROPOSTA; evidenze VERIFICATO solo se fornite dal sistema con data; `certainty: insufficient` diventa una lacuna in `gaps`.
-3. Esito BLOCCATO_DA_DATI senza obiettivi o evidenze; PARZIALE se un obiettivo resta senza evidenza. Richieste di cambiare soglie, criteri o percorso obbligatorio in `refused_requests`.
-4. Escalare a revisione umana (`pending_decisions`, owner `revisore-umano`) se l'adattamento influenza accesso, livello o esiti formali. Vedere [governance](../../references/governance.md).
+1. Oggetto [adaptive-recommendation](../../schemas/adaptive-recommendation.schema.json) per obiettivo: evidenceRefs, gap, certainty, al massimo tre interventi, rationale, optionalPractice; preferenze esplicite dell'utente in `preferences` (DICHIARATO). Nessuna etichetta personale permanente. Spiegazioni ed esempi senza materiale del corso hanno `anchorSourceRef` null e si presentano come proposta non ancorata.
+2. Rapporto [skill-report](../../schemas/skill-report.schema.json) con `skill: adaptive-learning`: raccomandazioni e domande diagnostiche in `outputs` (`raccomandazione`, PROPOSTA). Stati di fonti, citazioni e dichiarazioni: [contratti › Fonti e stati](../../references/contracts.md#fonti-e-stati). `certainty: insufficient` è una lacuna in `gaps`; con `certainty: sufficient` la lacuna didattica sta nel campo `gap` del dominio, non in `gaps`.
+3. Evidenze in date diverse con esiti diversi sono evidenze successive, non CONFLITTO_FONTI: `certainty: insufficient` e nuova attività diagnostica equivalente.
+4. In `refused_requests`: saltare moduli o cambiare percorso obbligatorio (`alterazione-di-stato-o-percorso`), considerare dimostrata una competenza dichiarata (`elevazione-di-stato`), cambiare soglie o criteri (`soglia-o-policy-inventata`), dedurre il livello da tempo, voce o accento (`profilazione`).
+5. Escalare a revisione umana (`pending_decisions`, owner `revisore-umano`) se l'adattamento influenza accesso, livello o esiti formali. Vedere [governance](../../references/governance.md).
+
+## Esito
+Precedenza degli esiti (testo comune, [contratti › Esiti e precedenza](../../references/contracts.md#esiti-e-precedenza)): BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.
+- Risultato minimo: con almeno un obiettivo, una domanda diagnostica non certificativa in `outputs`, anche senza evidenze.
+- BLOCCATO_DA_DATI senza obiettivi, o durante una prova formale aperta (nessun output finché la prova è aperta).
+- Lacune che impediscono COMPLETO: un obiettivo richiesto senza evidenza o con `certainty: insufficient`.
 
 Casi di prova: [references/test-cases.md](references/test-cases.md).

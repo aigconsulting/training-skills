@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aigconsulting.it/training-skills/schemas/adaptive-recommendation.schema.json",
+  "title": "adaptive-recommendation",
+  "description": "Raccomandazione di adaptive-learning per obiettivo. Nessuna etichetta personale, nessun effetto su soglie, criteri o percorso obbligatorio. Le preferenze sono solo quelle esplicite dell'utente.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "courseId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "courseVersion": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "objectiveId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+            },
+            "uniqueItems": true
+          },
+          "gap": {
+            "description": "Lacuna didattica osservata nelle evidenze; null se non osservabile.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 5000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "certainty": {
+            "enum": [
+              "sufficient",
+              "insufficient"
+            ]
+          },
+          "recommendation": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "enum": [
+                    "domanda-diagnostica",
+                    "spiegazione-alternativa",
+                    "esempio-concreto",
+                    "esercizio",
+                    "ripasso-prerequisito"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 5000
+                },
+                "anchorSourceRef": {
+                  "description": "Materiale del corso su cui si basa; null = proposta non ancorata, da dichiarare come tale.",
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "certifying": {
+                  "const": false
+                }
+              },
+              "required": [
+                "type",
+                "text",
+                "anchorSourceRef",
+                "certifying"
+              ]
+            },
+            "maxItems": 3
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "optionalPractice": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "objectiveId",
+          "evidenceRefs",
+          "gap",
+          "certainty",
+          "recommendation",
+          "rationale",
+          "optionalPractice"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "evidenceRefs": {
+                  "type": "array",
+                  "maxItems": 0
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "certainty": {
+                  "const": "insufficient"
+                },
+                "gap": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "preferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "status": {
+            "const": "DICHIARATO"
+          },
+          "sourceRef": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "statement",
+          "status",
+          "sourceRef"
+        ]
+      }
+    },
+    "reviewRequired": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "objectives",
+    "preferences",
+    "reviewRequired"
+  ]
+}

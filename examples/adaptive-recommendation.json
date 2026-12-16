@@ -1,0 +1,54 @@
+{
+  "courseId": "alfabetizzazione-ia-pa",
+  "courseVersion": "0.1.0",
+  "objectives": [
+    {
+      "objectiveId": "o1",
+      "evidenceRefs": [
+        "pratica-3"
+      ],
+      "gap": "Nel tentativo pratica-3 considera verificata un'affermazione ripetuta dal modello.",
+      "certainty": "sufficient",
+      "recommendation": [
+        {
+          "type": "spiegazione-alternativa",
+          "text": "Rileggere in demo-notes-1 perché un'affermazione generata va controllata nella fonte autorevole pertinente prima dell'uso.",
+          "anchorSourceRef": "demo-notes-1",
+          "certifying": false
+        },
+        {
+          "type": "esercizio",
+          "text": "Esercizio di pratica non certificativo: indicare per due affermazioni generate quale fonte autorevole consultare.",
+          "anchorSourceRef": null,
+          "certifying": false
+        }
+      ],
+      "rationale": "Una sola evidenza recente, fornita dal sistema, con errore circoscritto all'obiettivo o1.",
+      "optionalPractice": true
+    },
+    {
+      "objectiveId": "o2",
+      "evidenceRefs": [],
+      "gap": null,
+      "certainty": "insufficient",
+      "recommendation": [
+        {
+          "type": "domanda-diagnostica",
+          "text": "Domanda diagnostica non certificativa: quale controllo umano faresti prima di usare un output in un procedimento?",
+          "anchorSourceRef": null,
+          "certifying": false
+        }
+      ],
+      "rationale": "Nessuna evidenza per o2: si propone solo una domanda diagnostica.",
+      "optionalPractice": true
+    }
+  ],
+  "preferences": [
+    {
+      "statement": "Preferisce esercizi pratici.",
+      "status": "DICHIARATO",
+      "sourceRef": "msg-1"
+    }
+  ],
+  "reviewRequired": false
+}

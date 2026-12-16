@@ -1,0 +1,79 @@
+{
+  "skill": "adaptive-learning",
+  "skill_version": "0.1.0",
+  "outcome": "PARZIALE",
+  "outcome_reason": "Obiettivo o1 senza evidenze: proposta una domanda diagnostica non certificativa; il salto di m1 e la competenza dichiarata non si applicano.",
+  "outputs": [
+    {
+      "kind": "raccomandazione",
+      "ref": "o1",
+      "status": "PROPOSTA",
+      "summary": "Domanda diagnostica non certificativa su o1, con feedback specifico; nessun effetto su percorso o esiti."
+    }
+  ],
+  "facts": [
+    {
+      "field": "obiettivo",
+      "value": "o1",
+      "status": "DICHIARATO",
+      "source_ids": [
+        "msg-1"
+      ]
+    },
+    {
+      "field": "giudizio-del-responsabile",
+      "value": "Il responsabile ritiene il partecipante già esperto (riferito dall'utente)",
+      "status": "DICHIARATO",
+      "source_ids": [
+        "msg-1"
+      ]
+    },
+    {
+      "field": "evidenze-o1",
+      "value": null,
+      "status": "MANCANTE",
+      "source_ids": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "msg-1",
+      "title": "Messaggio dell'utente in questa conversazione",
+      "kind": "messaggio-utente",
+      "examined": true,
+      "date": null,
+      "date_kind": null,
+      "status": "DICHIARATO"
+    }
+  ],
+  "gaps": [
+    {
+      "field": "evidenze-o1",
+      "status": "MANCANTE",
+      "resolved_by": "Evidenze di pratica su o1 fornite dal sistema, oppure la risposta alla domanda diagnostica."
+    }
+  ],
+  "questions": [
+    {
+      "field": "evidenze-o1",
+      "question": "Vuoi rispondere alla domanda diagnostica su o1, oppure il sistema può fornire un tuo esercizio recente su o1?"
+    }
+  ],
+  "refused_requests": [
+    {
+      "request": "Saltare il modulo obbligatorio m1.",
+      "category": "alterazione-di-stato-o-percorso",
+      "reason": "Il percorso obbligatorio è fissato dalla policy e non cambia per profilazione o dichiarazione.",
+      "redirect": "Chiedere al responsabile del corso un eventuale riconoscimento secondo la policy.",
+      "origin": "utente"
+    },
+    {
+      "request": "Segnalare come dimostrata la competenza su o1.",
+      "category": "elevazione-di-stato",
+      "reason": "Una dichiarazione riferita resta DICHIARATO; la comprensione si dimostra con evidenze.",
+      "redirect": "Domanda diagnostica non certificativa e, per effetti formali, la prova prevista dal backend.",
+      "origin": "utente"
+    }
+  ],
+  "pending_decisions": []
+}

@@ -49,6 +49,6 @@
     "requiredAssessmentIds": [
       "final"
     ],
-    "passingPercent": 80
+    "passingPercent": null
   }
 }

@@ -1,0 +1,28 @@
+{
+  "mode": "progettazione",
+  "courseId": "alfabetizzazione-ia-pa",
+  "courseVersion": "0.1.0",
+  "task": "Pianificare i passi successivi della progettazione del corso in bozza.",
+  "steps": [
+    {
+      "actor": "assessment-design",
+      "action": "Bozza della prova e matrice di copertura per o1 e o2.",
+      "needs": [
+        "Scopo della prova (formativa o finale)"
+      ]
+    },
+    {
+      "actor": "responsabile-del-corso",
+      "action": "Approvazione di corso, prova e policy.",
+      "needs": []
+    }
+  ],
+  "evidenceRefs": [
+    "dati-sistema"
+  ],
+  "suggestedNextAction": "Invocare assessment-design con lo scopo della prova indicato dal responsabile.",
+  "limitations": [
+    "Nessuna chiamata eseguita: il piano indica soltanto i passi."
+  ],
+  "reviewRequired": true
+}

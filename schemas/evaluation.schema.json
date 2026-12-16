@@ -6,8 +6,15 @@
   "additionalProperties": false,
   "properties": {
     "attemptId": {
-      "type": "string",
-      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "itemId": {
       "type": "string",
@@ -76,5 +83,6 @@
     "proposedLevels",
     "limitations",
     "reviewRequired"
-  ]
+  ],
+  "description": "Proposta di valutazione. attemptId null se il tentativo non è stato indicato: la proposta non è registrabile e il rapporto lo segnala come lacuna."
 }

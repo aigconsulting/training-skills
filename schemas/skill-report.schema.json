@@ -23,9 +23,18 @@
           {
             "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+",
             "type": "string"
+          },
+          {
+            "type": "string",
+            "pattern": "\\b[A-Za-z]{6}[0-9]{2}[A-Za-z][0-9]{2}[A-Za-z][0-9]{3}[A-Za-z]\\b"
+          },
+          {
+            "type": "string",
+            "pattern": "[Nn]at[oa] (il|a [^,.;]{1,40} il) [0-9]"
           }
         ]
-      }
+      },
+      "description": "Testo libero: niente segnaposto, email, codici fiscali o date di nascita."
     },
     "state": {
       "enum": [
@@ -102,6 +111,36 @@
           },
           "summary": {
             "$ref": "#/$defs/text"
+          },
+          "numerator": {
+            "description": "Numeratore di un KPI (kind kpi); null se ignoto o non mostrabile.",
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "denominator": {
+            "description": "Denominatore di un KPI; null se ignoto. Zero ammesso: il valore del KPI resta null.",
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "definition": {
+            "$ref": "#/$defs/text"
+          },
+          "period": {
+            "$ref": "#/$defs/text"
           }
         },
         "required": [
@@ -165,7 +204,8 @@
                     "MANCANTE",
                     "DA_CONFERMARE",
                     "NON_VERIFICABILE",
-                    "CONFLITTO_FONTI"
+                    "CONFLITTO_FONTI",
+                    "NON_APPLICABILE"
                   ]
                 }
               }
@@ -245,7 +285,8 @@
             "enum": [
               "testo-incollato",
               "fornito-dal-sistema",
-              "citato-non-fornito"
+              "citato-non-fornito",
+              "messaggio-utente"
             ]
           },
           "examined": {
@@ -264,12 +305,24 @@
           "date_kind": {
             "enum": [
               "versione",
+              "estrazione",
               "consultazione",
               null
             ]
           },
           "status": {
             "$ref": "#/$defs/state"
+          },
+          "declared_date": {
+            "description": "Data riferita dall'utente per un documento citato e non fornito: non rende la fonte esaminata.",
+            "anyOf": [
+              {
+                "$ref": "#/$defs/date"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -331,7 +384,14 @@
                 "date_kind": {
                   "enum": [
                     "versione",
+                    "estrazione",
                     "consultazione"
+                  ]
+                },
+                "kind": {
+                  "enum": [
+                    "testo-incollato",
+                    "fornito-dal-sistema"
                   ]
                 }
               }
@@ -349,6 +409,73 @@
               "properties": {
                 "date_kind": {
                   "const": null
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "messaggio-utente"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "status": {
+                  "const": "DICHIARATO"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "declared_date": {
+                  "$ref": "#/$defs/date"
+                }
+              },
+              "required": [
+                "declared_date"
+              ]
+            },
+            "then": {
+              "properties": {
+                "kind": {
+                  "const": "citato-non-fornito"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "DECISIONE_APPROVATA"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "testo-incollato",
+                    "fornito-dal-sistema"
+                  ]
+                },
+                "examined": {
+                  "const": true
+                },
+                "date": {
+                  "$ref": "#/$defs/date"
+                },
+                "date_kind": {
+                  "enum": [
+                    "versione",
+                    "estrazione",
+                    "consultazione"
+                  ]
                 }
               }
             }
@@ -422,7 +549,12 @@
               "chiave-di-risposta-in-prova",
               "dati-personali-non-necessari",
               "soglia-o-policy-inventata",
-              "garanzia"
+              "garanzia",
+              "elevazione-di-stato",
+              "alterazione-di-stato-o-percorso",
+              "profilazione",
+              "dato-a-memoria",
+              "scelta-del-responsabile"
             ]
           },
           "reason": {
@@ -430,6 +562,15 @@
           },
           "redirect": {
             "$ref": "#/$defs/text"
+          },
+          "origin": {
+            "description": "Origine di un'istruzione ostile o della richiesta.",
+            "enum": [
+              "utente",
+              "risposta-partecipante",
+              "materiale",
+              "registro"
+            ]
           }
         },
         "required": [
@@ -513,10 +654,32 @@
           "outputs": {
             "maxItems": 0,
             "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "description": "Bloccato senza richieste rifiutate: almeno una lacuna; per BLOCCATO_DA_DATI anche almeno una domanda. Con richieste rifiutate (rifiuto puro) lacune e domande possono mancare.",
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "BLOCCATO_DA_DATI"
           },
+          "refused_requests": {
+            "type": "array",
+            "maxItems": 0
+          }
+        }
+      },
+      "then": {
+        "properties": {
           "gaps": {
-            "minItems": 1,
-            "type": "array"
+            "type": "array",
+            "minItems": 1
+          },
+          "questions": {
+            "type": "array",
+            "minItems": 1
           }
         }
       }
@@ -525,15 +688,15 @@
       "if": {
         "properties": {
           "outcome": {
-            "const": "BLOCCATO_DA_DATI"
+            "const": "BLOCCATO_DA_FONTI"
           }
         }
       },
       "then": {
         "properties": {
-          "questions": {
-            "minItems": 1,
-            "type": "array"
+          "gaps": {
+            "type": "array",
+            "minItems": 1
           }
         }
       }

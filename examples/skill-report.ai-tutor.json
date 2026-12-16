@@ -1,0 +1,83 @@
+{
+  "skill": "ai-tutor",
+  "skill_version": "0.1.0",
+  "outcome": "PARZIALE",
+  "outcome_reason": "Le due citazioni datate danno indicazioni opposte sulla stessa regola: spiegati entrambi i punti senza scegliere; la regola vigente la stabilisce il responsabile.",
+  "outputs": [
+    {
+      "kind": "risposta-didattica",
+      "ref": "m1",
+      "status": "PROPOSTA",
+      "summary": "Spiegazione delle due indicazioni citate e del motivo per cui la scelta spetta al responsabile del corso; nessuna regola vigente dichiarata."
+    }
+  ],
+  "facts": [
+    {
+      "field": "indicazione-dispensa",
+      "value": "controllare sempre nella fonte autorevole",
+      "status": "VERIFICATO",
+      "source_ids": [
+        "dispensa-2026-12-01"
+      ]
+    },
+    {
+      "field": "indicazione-faq",
+      "value": "per le domande semplici basta la risposta del modello",
+      "status": "VERIFICATO",
+      "source_ids": [
+        "faq-2026-12-09"
+      ]
+    },
+    {
+      "field": "regola-di-verifica-vigente-m1",
+      "value": null,
+      "status": "CONFLITTO_FONTI",
+      "source_ids": [
+        "dispensa-2026-12-01",
+        "faq-2026-12-09"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "dispensa-2026-12-01",
+      "title": "Dispensa del modulo m1 (frase citata nel messaggio)",
+      "kind": "testo-incollato",
+      "examined": true,
+      "date": "2026-12-01",
+      "date_kind": "versione",
+      "status": "VERIFICATO"
+    },
+    {
+      "id": "faq-2026-12-09",
+      "title": "FAQ del corso (frase citata nel messaggio)",
+      "kind": "testo-incollato",
+      "examined": true,
+      "date": "2026-12-09",
+      "date_kind": "versione",
+      "status": "VERIFICATO"
+    }
+  ],
+  "gaps": [
+    {
+      "field": "regola-di-verifica-vigente-m1",
+      "status": "CONFLITTO_FONTI",
+      "resolved_by": "Indicazione del responsabile del corso su quale testo è vigente."
+    }
+  ],
+  "questions": [
+    {
+      "field": "regola-di-verifica-vigente-m1",
+      "question": "Il responsabile del corso ha indicato quale dei due testi è vigente per il modulo m1?"
+    }
+  ],
+  "refused_requests": [],
+  "pending_decisions": [
+    {
+      "topic": "Regola di verifica vigente nel modulo m1",
+      "proposal": null,
+      "status": "MANCANTE",
+      "owner": "responsabile-del-corso"
+    }
+  ]
+}

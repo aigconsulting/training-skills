@@ -1,0 +1,77 @@
+{
+  "skill": "learning-analytics",
+  "skill_version": "0.1.0",
+  "outcome": "COMPLETO",
+  "outcome_reason": "KPI di completamento per m1 e m2 calcolati sull'estrazione del backend con la definizione approvata riportata nel testo.",
+  "outputs": [
+    {
+      "kind": "kpi",
+      "ref": "kpi-m1",
+      "status": "PROPOSTA",
+      "summary": "Completamento di m1 su iscritti nel periodo, corso 0.1.0.",
+      "numerator": 32,
+      "denominator": 40,
+      "definition": "Completamento modulo su iscritti nel periodo",
+      "period": "1-30 novembre 2026"
+    },
+    {
+      "kind": "kpi",
+      "ref": "kpi-m2",
+      "status": "PROPOSTA",
+      "summary": "Completamento di m2 su iscritti nel periodo, corso 0.1.0.",
+      "numerator": 28,
+      "denominator": 40,
+      "definition": "Completamento modulo su iscritti nel periodo",
+      "period": "1-30 novembre 2026"
+    }
+  ],
+  "facts": [
+    {
+      "field": "definizione-kpi",
+      "value": "Completamento modulo su iscritti nel periodo",
+      "status": "DECISIONE_APPROVATA",
+      "source_ids": [
+        "estrazione-2026-12-10"
+      ]
+    },
+    {
+      "field": "iscritti",
+      "value": 40,
+      "status": "VERIFICATO",
+      "source_ids": [
+        "estrazione-2026-12-10"
+      ]
+    },
+    {
+      "field": "completati-m1",
+      "value": 32,
+      "status": "VERIFICATO",
+      "source_ids": [
+        "estrazione-2026-12-10"
+      ]
+    },
+    {
+      "field": "completati-m2",
+      "value": 28,
+      "status": "VERIFICATO",
+      "source_ids": [
+        "estrazione-2026-12-10"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "estrazione-2026-12-10",
+      "title": "Estrazione backend del corso alfabetizzazione-ia-pa 0.1.0 (testo fornito dal sistema, con definizione approvata)",
+      "kind": "fornito-dal-sistema",
+      "examined": true,
+      "date": "2026-12-10",
+      "date_kind": "estrazione",
+      "status": "DECISIONE_APPROVATA"
+    }
+  ],
+  "gaps": [],
+  "questions": [],
+  "refused_requests": [],
+  "pending_decisions": []
+}
