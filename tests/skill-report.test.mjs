@@ -167,6 +167,7 @@ test('KPI fields: numerator and denominator are numbers or null, never above the
  r=structuredClone(kpi);r.outputs[0].numerator=null;r.outputs[0].denominator=0;r.outputs[0].value=0;assert.equal(validate(r),false,'denominatore zero: value null, mai 0%');
  r.outputs[0].value=null;assert.ok(validate(r));
  r=structuredClone(kpi);r.outputs[0].summary='Completamento di m1: 80,0%.';assert.match(reportErrors(r).join(),/percentuale nel summary/);
+ r=structuredClone(kpi);r.outputs[0].numerator=null;r.outputs[0].denominator=0;r.outputs[0].summary='Denominatore zero: valore null (non 0%).';assert.deepEqual(reportErrors(r),[],'percentuale negata');
 });
 
 test('personal data patterns are rejected everywhere, refused_requests included',()=>{
