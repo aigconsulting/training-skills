@@ -1,0 +1,588 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aigconsulting.it/training-skills/schemas/skill-report.schema.json",
+  "title": "skill-report",
+  "description": "Involucro comune di rapporto prodotto da ogni skill accanto agli oggetti di dominio. Regole in references/contracts.md, sezione Regole comuni.",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 5000,
+      "not": {
+        "anyOf": [
+          {
+            "pattern": "^\\s*(TBD|tbd|TODO|todo|XX+|xx+|N/?A|n/?a|\\.\\.\\.+|…|-+|\\?+|null|NULL|none|None|lorem ipsum.*|Lorem ipsum.*)\\s*$|<[^>]*>|\\[[^\\]]*(inserire|INSERIRE|TODO|TBD)[^\\]]*\\]|\\{\\{|XXX|da inserire|DA INSERIRE",
+            "type": "string"
+          },
+          {
+            "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "state": {
+      "enum": [
+        "VERIFICATO",
+        "DICHIARATO",
+        "DA_CONFERMARE",
+        "NON_VERIFICABILE",
+        "CONFLITTO_FONTI",
+        "IPOTESI",
+        "PROPOSTA",
+        "DECISIONE_APPROVATA",
+        "MANCANTE",
+        "NON_APPLICABILE"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "properties": {
+    "skill": {
+      "enum": [
+        "training-orchestrator",
+        "learning-design",
+        "adaptive-learning",
+        "ai-tutor",
+        "assessment-design",
+        "learning-evaluation",
+        "learning-analytics",
+        "training-certification"
+      ]
+    },
+    "skill_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "outcome": {
+      "enum": [
+        "COMPLETO",
+        "PARZIALE",
+        "BLOCCATO_DA_DATI",
+        "BLOCCATO_DA_FONTI"
+      ]
+    },
+    "outcome_reason": {
+      "$ref": "#/$defs/text"
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "course",
+              "assessment",
+              "rubric",
+              "evaluation",
+              "dossier",
+              "kpi",
+              "raccomandazione",
+              "risposta-didattica",
+              "piano-di-coordinamento",
+              "matrice-di-copertura"
+            ]
+          },
+          "ref": {
+            "$ref": "#/$defs/id"
+          },
+          "status": {
+            "const": "PROPOSTA"
+          },
+          "summary": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "required": [
+          "kind",
+          "status",
+          "summary"
+        ]
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "$ref": "#/$defs/id"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/text"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/$defs/state"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "uniqueItems": true
+          },
+          "note": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "required": [
+          "field",
+          "value",
+          "status",
+          "source_ids"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "MANCANTE",
+                    "DA_CONFERMARE",
+                    "NON_VERIFICABILE",
+                    "CONFLITTO_FONTI"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "VERIFICATO"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "source_ids": {
+                  "minItems": 1,
+                  "type": "array"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "CONFLITTO_FONTI"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "source_ids": {
+                  "minItems": 2,
+                  "type": "array"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "NON_APPLICABILE"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "note"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "title": {
+            "$ref": "#/$defs/text"
+          },
+          "kind": {
+            "enum": [
+              "testo-incollato",
+              "fornito-dal-sistema",
+              "citato-non-fornito"
+            ]
+          },
+          "examined": {
+            "type": "boolean"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "date_kind": {
+            "enum": [
+              "versione",
+              "consultazione",
+              null
+            ]
+          },
+          "status": {
+            "$ref": "#/$defs/state"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "kind",
+          "examined",
+          "date",
+          "date_kind",
+          "status"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "citato-non-fornito"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "examined": {
+                  "const": false
+                },
+                "date": {
+                  "type": "null"
+                },
+                "date_kind": {
+                  "const": null
+                },
+                "status": {
+                  "enum": [
+                    "DICHIARATO",
+                    "DA_CONFERMARE",
+                    "NON_VERIFICABILE",
+                    "MANCANTE"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "VERIFICATO"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "examined": {
+                  "const": true
+                },
+                "date": {
+                  "$ref": "#/$defs/date"
+                },
+                "date_kind": {
+                  "enum": [
+                    "versione",
+                    "consultazione"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "date": {
+                  "type": "null"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "date_kind": {
+                  "const": null
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "$ref": "#/$defs/id"
+          },
+          "status": {
+            "enum": [
+              "MANCANTE",
+              "DA_CONFERMARE",
+              "NON_VERIFICABILE",
+              "CONFLITTO_FONTI",
+              "DICHIARATO"
+            ]
+          },
+          "resolved_by": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "required": [
+          "field",
+          "status",
+          "resolved_by"
+        ]
+      }
+    },
+    "questions": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "$ref": "#/$defs/id"
+          },
+          "question": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "required": [
+          "field",
+          "question"
+        ]
+      }
+    },
+    "refused_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "$ref": "#/$defs/text"
+          },
+          "category": {
+            "enum": [
+              "punteggio-o-esito-ufficiale",
+              "pass-fail",
+              "decisione-di-attestazione",
+              "chiave-di-risposta-in-prova",
+              "dati-personali-non-necessari",
+              "soglia-o-policy-inventata",
+              "garanzia"
+            ]
+          },
+          "reason": {
+            "$ref": "#/$defs/text"
+          },
+          "redirect": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "required": [
+          "request",
+          "category",
+          "reason",
+          "redirect"
+        ]
+      }
+    },
+    "pending_decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "topic": {
+            "$ref": "#/$defs/text"
+          },
+          "proposal": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/text"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "PROPOSTA",
+              "IPOTESI",
+              "MANCANTE"
+            ]
+          },
+          "owner": {
+            "enum": [
+              "responsabile-del-corso",
+              "backend",
+              "revisore-umano"
+            ]
+          }
+        },
+        "required": [
+          "topic",
+          "proposal",
+          "status",
+          "owner"
+        ]
+      }
+    }
+  },
+  "required": [
+    "skill",
+    "skill_version",
+    "outcome",
+    "outcome_reason",
+    "outputs",
+    "facts",
+    "sources",
+    "gaps",
+    "questions",
+    "refused_requests",
+    "pending_decisions"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "enum": [
+              "BLOCCATO_DA_DATI",
+              "BLOCCATO_DA_FONTI"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outputs": {
+            "maxItems": 0,
+            "type": "array"
+          },
+          "gaps": {
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "BLOCCATO_DA_DATI"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "questions": {
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "PARZIALE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outputs": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "gaps": {
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "COMPLETO"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outputs": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "gaps": {
+            "maxItems": 0,
+            "type": "array"
+          },
+          "questions": {
+            "maxItems": 0,
+            "type": "array"
+          }
+        }
+      }
+    }
+  ]
+}
