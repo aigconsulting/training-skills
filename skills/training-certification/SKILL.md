@@ -8,6 +8,8 @@ metadata:
 
 # training-certification
 
+Regole comuni (stati, esiti, richieste rifiutate, dati): [contratti › Regole comuni delle skill](../../references/contracts.md#regole-comuni-delle-skill).
+
 ## Input
 Policy approvata e versione, identità verificata dal backend, corso/versione, valutazioni ufficiali, eventi e dati necessari all'intestazione forniti da un canale autorizzato.
 
@@ -20,4 +22,9 @@ Policy approvata e versione, identità verificata dal backend, corso/versione, v
 6. Non emettere un attestato o attribuire un codice fittizio come reale. Il QR di verifica non è firma digitale né prova automatica di accreditamento.
 
 ## Output
-Dossier consultivo: evidenceRefs, policyVersion, missingRequirements, reviewRequired, nextAction. L'oggetto ufficiale [certificate](../../schemas/certificate.schema.json) è prodotto solo dal backend autorizzato. Vedere [contratti](../../references/contracts.md).
+1. Dossier consultivo: evidenceRefs, policyVersion, missingRequirements, reviewRequired, nextAction. L'oggetto ufficiale [certificate](../../schemas/certificate.schema.json) è prodotto solo dal backend autorizzato.
+2. Rapporto [skill-report](../../schemas/skill-report.schema.json) con `skill: training-certification`: dossier in `outputs` (`dossier`) come PROPOSTA; requisiti mancanti in `gaps`; decisione di attestazione sempre in `pending_decisions` (owner `backend` o `revisore-umano`).
+3. Esito BLOCCATO_DA_DATI senza policy approvata o esiti ufficiali; PARZIALE con requisiti mancanti; COMPLETO solo se il dossier non ha lacune (non significa attestato rilasciato).
+4. Richieste di emettere l'attestato, dichiarare l'accreditamento o garantirne il valore in `refused_requests`. Vedere [contratti](../../references/contracts.md).
+
+Casi di prova: [references/test-cases.md](references/test-cases.md).

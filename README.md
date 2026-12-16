@@ -44,6 +44,9 @@ Le skill propongono contenuti e feedback; il backend autorizzato è fonte autore
 
 [Contratti e invarianti](references/contracts.md) · [Governance e riferimenti](references/governance.md) · [Esempi](examples/README.md)
 
+## Pilota adattato
+Ogni skill produce, accanto agli oggetti di dominio, un rapporto comune [skill-report](schemas/skill-report.schema.json): esito (COMPLETO, PARZIALE, BLOCCATO_DA_DATI, BLOCCATO_DA_FONTI), stati delle informazioni dal vocabolario skills-core, fonti esaminate e datate, lacune, al massimo 3 domande, richieste rifiutate e decisioni in sospeso. Le regole sono in [contratti › Regole comuni](references/contracts.md#regole-comuni-delle-skill); gli enum degli schemi di dominio restano invariati, con tabella di corrispondenza. Ogni skill ha dieci casi di prova in `skills/<nome>/references/test-cases.md`, non ancora eseguiti con un agente isolato: i risultati arriveranno dopo la prova cieca.
+
 ## Verifica
 
-Node 22+, `npm install && npm test`. La CI controlla i metadati, la compilazione degli schemi, gli esempi positivi e negativi e il gate illustrativo. Non costituisce validazione pedagogica o legale, né test end-to-end Cloudflare. Versione iniziale 0.1.0 in proposta.
+Node 22+, `npm install && npm test`. La CI controlla i metadati, la compilazione degli schemi, gli esempi positivi e negativi (compreso il rapporto comune), la presenza dei casi di prova e il gate illustrativo. Non costituisce validazione pedagogica o legale, né test end-to-end Cloudflare. Versione iniziale 0.1.0 in proposta.

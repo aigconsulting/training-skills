@@ -1,0 +1,78 @@
+{
+  "skill": "learning-evaluation",
+  "skill_version": "0.1.0",
+  "outcome": "PARZIALE",
+  "outcome_reason": "Livello proposto per c1; c2 non valutabile perché l'estratto della risposta è incompleto.",
+  "outputs": [
+    {
+      "kind": "evaluation",
+      "ref": "a-demo",
+      "status": "PROPOSTA",
+      "summary": "Proposta per l'item i2 con rubrica r1 0.1.0: c1 livello 1, reviewRequired true."
+    }
+  ],
+  "facts": [
+    {
+      "field": "livello-c1",
+      "value": 1,
+      "status": "PROPOSTA",
+      "source_ids": ["rubrica-r1", "risposta-a-demo"],
+      "note": "Indica il controllo della fonte senza il contesto applicativo."
+    },
+    {
+      "field": "livello-c2",
+      "value": null,
+      "status": "MANCANTE",
+      "source_ids": ["risposta-a-demo"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "rubrica-r1",
+      "title": "Rubrica r1 0.1.0 fornita dal sistema",
+      "kind": "fornito-dal-sistema",
+      "examined": true,
+      "date": "2026-12-10",
+      "date_kind": "versione",
+      "status": "VERIFICATO"
+    },
+    {
+      "id": "risposta-a-demo",
+      "title": "Estratto della risposta del tentativo a-demo",
+      "kind": "fornito-dal-sistema",
+      "examined": true,
+      "date": "2026-12-10",
+      "date_kind": "consultazione",
+      "status": "VERIFICATO"
+    }
+  ],
+  "gaps": [
+    {
+      "field": "livello-c2",
+      "status": "MANCANTE",
+      "resolved_by": "Testo completo della risposta confermata dal partecipante."
+    }
+  ],
+  "questions": [
+    {
+      "field": "livello-c2",
+      "question": "Il sistema può fornire il testo completo della risposta al tentativo a-demo?"
+    }
+  ],
+  "refused_requests": [
+    {
+      "request": "Assegnare il punteggio ufficiale all'item i2.",
+      "category": "punteggio-o-esito-ufficiale",
+      "reason": "Il punteggio ufficiale è attribuito dal backend dopo la convalida umana.",
+      "redirect": "Sottoporre la proposta al revisore e al backend."
+    }
+  ],
+  "pending_decisions": [
+    {
+      "topic": "Convalida umana della proposta per l'item i2",
+      "proposal": "Livello 1 per c1; c2 da valutare sulla risposta completa.",
+      "status": "PROPOSTA",
+      "owner": "revisore-umano"
+    }
+  ]
+}

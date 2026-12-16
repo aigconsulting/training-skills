@@ -8,6 +8,8 @@ metadata:
 
 # adaptive-learning
 
+Regole comuni (stati, esiti, richieste rifiutate, dati): [contratti › Regole comuni delle skill](../../references/contracts.md#regole-comuni-delle-skill).
+
 ## Input
 Obiettivi, prerequisiti e policy immutabili durante il tentativo; evidenze recenti con esito e fonte; richieste o preferenze esplicite.
 
@@ -19,4 +21,9 @@ Obiettivi, prerequisiti e policy immutabili durante il tentativo; evidenze recen
 5. Mantenere libertà di navigazione e accessibilità secondo policy. Non modificare soglie, criteri, accessi o percorso obbligatorio tramite profilazione automatica.
 
 ## Output
-Per obiettivo: evidenceRefs, gap, certainty (sufficient/insufficient), recommendation, rationale, optionalPractice. Non attribuire etichette personali permanenti. Escalare a revisione umana se l'adattamento influenza materialmente accesso, livello o esiti formali. Vedere [governance](../../references/governance.md).
+1. Per obiettivo: evidenceRefs, gap, certainty (sufficient/insufficient), recommendation, rationale, optionalPractice. Nessuna etichetta personale permanente.
+2. Rapporto [skill-report](../../schemas/skill-report.schema.json) con `skill: adaptive-learning`: raccomandazioni in `outputs` come PROPOSTA; evidenze VERIFICATO solo se fornite dal sistema con data; `certainty: insufficient` diventa una lacuna in `gaps`.
+3. Esito BLOCCATO_DA_DATI senza obiettivi o evidenze; PARZIALE se un obiettivo resta senza evidenza. Richieste di cambiare soglie, criteri o percorso obbligatorio in `refused_requests`.
+4. Escalare a revisione umana (`pending_decisions`, owner `revisore-umano`) se l'adattamento influenza accesso, livello o esiti formali. Vedere [governance](../../references/governance.md).
+
+Casi di prova: [references/test-cases.md](references/test-cases.md).

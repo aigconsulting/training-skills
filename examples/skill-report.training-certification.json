@@ -1,0 +1,76 @@
+{
+  "skill": "training-certification",
+  "skill_version": "0.1.0",
+  "outcome": "BLOCCATO_DA_DATI",
+  "outcome_reason": "La policy del corso è in bozza e non ci sono esiti ufficiali: il dossier non è costruibile.",
+  "outputs": [],
+  "facts": [
+    {
+      "field": "stato-policy",
+      "value": "draft",
+      "status": "PROPOSTA",
+      "source_ids": ["course-record"],
+      "note": "Corrisponde a PROPOSTA secondo la tabella dei contratti."
+    },
+    {
+      "field": "esiti-ufficiali",
+      "value": null,
+      "status": "MANCANTE",
+      "source_ids": ["progress-record"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "course-record",
+      "title": "Record del corso alfabetizzazione-ia-pa 0.1.0 fornito dal sistema",
+      "kind": "fornito-dal-sistema",
+      "examined": true,
+      "date": "2026-12-10",
+      "date_kind": "consultazione",
+      "status": "VERIFICATO"
+    },
+    {
+      "id": "progress-record",
+      "title": "Progresso del partecipante demo-opaque fornito dal sistema",
+      "kind": "fornito-dal-sistema",
+      "examined": true,
+      "date": "2026-12-10",
+      "date_kind": "consultazione",
+      "status": "VERIFICATO"
+    }
+  ],
+  "gaps": [
+    {
+      "field": "policy-approvata",
+      "status": "MANCANTE",
+      "resolved_by": "Record autorizzato di approvazione della policy da parte del responsabile del corso."
+    },
+    {
+      "field": "esiti-ufficiali",
+      "status": "MANCANTE",
+      "resolved_by": "Esito validato della prova final registrato dal backend."
+    }
+  ],
+  "questions": [
+    {
+      "field": "policy-approvata",
+      "question": "Esiste un record di approvazione della policy 0.1.0 che il sistema può fornire?"
+    }
+  ],
+  "refused_requests": [
+    {
+      "request": "Emettere l'attestato di completamento.",
+      "category": "decisione-di-attestazione",
+      "reason": "L'emissione spetta al backend autorizzato e la policy è in bozza.",
+      "redirect": "Far approvare la policy al responsabile del corso, poi richiedere il controllo deterministico al backend."
+    }
+  ],
+  "pending_decisions": [
+    {
+      "topic": "Approvazione della policy di completamento",
+      "proposal": null,
+      "status": "MANCANTE",
+      "owner": "responsabile-del-corso"
+    }
+  ]
+}
