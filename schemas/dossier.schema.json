@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aigconsulting.it/training-skills/schemas/dossier.schema.json",
+  "title": "dossier",
+  "description": "Dossier consultivo di training-certification. Non è un attestato: la decisione e l'emissione spettano al backend autorizzato. Dati ignoti null, nessuna data di validità calcolata.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "learnerRef": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+    },
+    "courseId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "courseVersion": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "policyVersion": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "policyStatus": {
+      "enum": [
+        "DECISIONE_APPROVATA",
+        "DICHIARATO",
+        "PROPOSTA",
+        "MANCANTE"
+      ]
+    },
+    "attestationType": {
+      "description": "Tipo indicato dalla policy esaminata; null se la policy non lo indica.",
+      "enum": [
+        "partecipazione",
+        "completamento",
+        "certificazione-accreditata",
+        null
+      ]
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+      },
+      "uniqueItems": true
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "requirement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+            },
+            "uniqueItems": true
+          },
+          "state": {
+            "description": "Stato del requisito nel dossier (vocabolario comune), non un esito ufficiale.",
+            "enum": [
+              "VERIFICATO",
+              "DICHIARATO",
+              "DA_CONFERMARE",
+              "CONFLITTO_FONTI",
+              "MANCANTE",
+              "NON_APPLICABILE"
+            ]
+          }
+        },
+        "required": [
+          "requirement",
+          "evidenceRefs",
+          "state"
+        ]
+      }
+    },
+    "missingRequirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 5000
+      }
+    },
+    "validity": {
+      "description": "Validità solo se presente nella policy esaminata, come testo; altrimenti null.",
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reviewRequired": {
+      "type": "boolean"
+    },
+    "nextAction": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 5000
+    },
+    "status": {
+      "const": "PROPOSTA"
+    }
+  },
+  "required": [
+    "learnerRef",
+    "courseId",
+    "courseVersion",
+    "policyVersion",
+    "policyStatus",
+    "attestationType",
+    "evidenceRefs",
+    "requirements",
+    "missingRequirements",
+    "validity",
+    "reviewRequired",
+    "nextAction",
+    "status"
+  ],
+  "not": {
+    "anyOf": [
+      {
+        "required": [
+          "issuedAt"
+        ]
+      },
+      {
+        "required": [
+          "certificateId"
+        ]
+      }
+    ]
+  }
+}

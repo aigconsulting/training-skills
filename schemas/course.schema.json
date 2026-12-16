@@ -128,9 +128,16 @@
           "uniqueItems": true
         },
         "passingPercent": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 100
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -139,6 +146,26 @@
         "requiredModuleIds",
         "requiredAssessmentIds",
         "passingPercent"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "passingPercent": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          }
+        }
       ]
     }
   },
@@ -148,7 +175,33 @@
     "title",
     "status",
     "objectives",
-    "modules",
-    "policy"
-  ]
+    "modules"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "policy"
+        ],
+        "properties": {
+          "policy": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            },
+            "type": "object"
+          }
+        }
+      }
+    }
+  ],
+  "description": "Corso. In bozza (status draft) la policy è facoltativa e, se presente in bozza, passingPercent può essere null: nessuna soglia inventata. Un corso approved richiede una policy approved con soglia."
 }

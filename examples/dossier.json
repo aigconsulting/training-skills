@@ -1,0 +1,40 @@
+{
+  "learnerRef": "demo-opaque",
+  "courseId": "alfabetizzazione-ia-pa",
+  "courseVersion": "0.1.0",
+  "policyVersion": "0.1.0",
+  "policyStatus": "DECISIONE_APPROVATA",
+  "attestationType": "completamento",
+  "evidenceRefs": [
+    "backend-2026-12-10",
+    "policy-0.1.0"
+  ],
+  "requirements": [
+    {
+      "requirement": "m1 completato",
+      "evidenceRefs": [
+        "backend-2026-12-10"
+      ],
+      "state": "VERIFICATO"
+    },
+    {
+      "requirement": "m2 completato",
+      "evidenceRefs": [
+        "backend-2026-12-10"
+      ],
+      "state": "VERIFICATO"
+    },
+    {
+      "requirement": "Prova final validata con revisione umana registrata",
+      "evidenceRefs": [
+        "backend-2026-12-10"
+      ],
+      "state": "VERIFICATO"
+    }
+  ],
+  "missingRequirements": [],
+  "validity": null,
+  "reviewRequired": false,
+  "nextAction": "Richiedere al backend il controllo deterministico e l'eventuale emissione idempotente.",
+  "status": "PROPOSTA"
+}
