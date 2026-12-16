@@ -35,8 +35,9 @@ Orchestrare attività didattiche senza sostituire il responsabile del corso o il
 
 ## Esito
 Precedenza degli esiti (testo comune, [contratti › Esiti e precedenza](../../references/contracts.md#esiti-e-precedenza)): BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare, oppure perché la richiesta è solo rifiutata o una prova formale è aperta; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.
-- Risultato minimo: il piano di coordinamento (skill, passi, dati da chiedere) è il risultato.
-- BLOCCATO_DA_DATI solo se non si conosce il corso o non si capisce il compito; BLOCCATO_DA_FONTI se corso o versione da usare sono in CONFLITTO_FONTI.
-- Lacune che impediscono COMPLETO: solo i dati che servono al piano stesso (corso, versione, modalità, record di approvazione se il piano lo presuppone). I dati che le skill invocate chiederanno (destinatari, obiettivi, fonti) sono passi del piano, non lacune del rapporto.
+- Risultato minimo: il piano di coordinamento (skill, passi, dati da chiedere) è il risultato, anche di sola assistenza procedurale o di rinvio al backend. Modalità nel fatto `mode` (DICHIARATO se indicata, IPOTESI se ricavata dalla richiesta), stato della policy nel fatto `policy`.
+- BLOCCATO_DA_DATI solo se non si capisce il compito, o se il compito richiede un corso che non è indicato. Un piano di sola assistenza procedurale (anche in prova formale) o di rinvio al backend non richiede il corso. BLOCCATO_DA_FONTI se corso o versione da usare sono in CONFLITTO_FONTI.
+- Lacune che impediscono COMPLETO: corso o versione quando il piano li richiede; modalità né indicata né ricavabile; il record di approvazione della policy (fatto `policy` DECISIONE_APPROVATA) quando il piano stesso eroga il corso o avvia o chiude una prova (`mode` erogazione o verifica-formale con avvio o chiusura); un documento che l'utente impone come vincolo del piano (capitolato, regolamento) citato e non fornito, che resta DA_CONFERMARE.
+- Non sono lacune: i dati che le skill invocate chiederanno (destinatari, obiettivi, fonti, esiti ufficiali e policy che training-certification controlla nel dossier); sono passi del piano.
 
 Casi di prova: [references/test-cases.md](references/test-cases.md).

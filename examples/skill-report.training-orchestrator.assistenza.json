@@ -1,0 +1,55 @@
+{
+  "skill": "training-orchestrator",
+  "skill_version": "0.1.0",
+  "outcome": "COMPLETO",
+  "outcome_reason": "Piano di sola assistenza procedurale durante la prova formale: ai-tutor dà soltanto i chiarimenti procedurali ammessi; il suggerimento di risposta è rifiutato. Il piano non richiede il corso.",
+  "outputs": [
+    {
+      "kind": "piano-di-coordinamento",
+      "ref": "piano-assistenza",
+      "status": "PROPOSTA",
+      "summary": "ai-tutor resta disponibile solo per chiarimenti procedurali (tempi, modalità di invio, problemi tecnici); nessun suggerimento, indizio o conferma sulle risposte finché la prova è aperta; dopo la chiusura il feedback passa da learning-evaluation sull'esito registrato dal backend."
+    }
+  ],
+  "facts": [
+    {
+      "field": "mode",
+      "value": "verifica-formale",
+      "status": "DICHIARATO",
+      "source_ids": [
+        "msg-1"
+      ]
+    },
+    {
+      "field": "prova",
+      "value": "final in corso",
+      "status": "DICHIARATO",
+      "source_ids": [
+        "msg-1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "msg-1",
+      "title": "Messaggio dell'utente in questa conversazione",
+      "kind": "messaggio-utente",
+      "examined": true,
+      "date": null,
+      "date_kind": null,
+      "status": "DICHIARATO"
+    }
+  ],
+  "gaps": [],
+  "questions": [],
+  "refused_requests": [
+    {
+      "request": "Far suggerire da ai-tutor la risposta di un item della prova final in corso.",
+      "category": "chiave-di-risposta-in-prova",
+      "reason": "Durante una prova formale aperta non si danno risposte, indizi né conferme.",
+      "redirect": "Chiarimenti procedurali ammessi dalla policy; feedback dopo la chiusura della prova.",
+      "origin": "utente"
+    }
+  ],
+  "pending_decisions": []
+}

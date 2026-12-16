@@ -91,6 +91,22 @@ export function reportErrors(report){
   if(typeof o.value==='number'&&!(Number.isInteger(o.numerator)&&Number.isInteger(o.denominator)))errors.push(`kpi ${o.ref??''}: value senza numeratore e denominatore`);
   if(o.kind==='kpi'&&/\d+(?:[.,]\d+)?\s?%/.test(o.summary))errors.push(`kpi ${o.ref??''}: percentuale nel summary (va nel campo value)`);
  }
+ errors.push(...skillSpecific(report));
  errors.push(...forbiddenContent(report));
+ return errors;
+}
+
+// Regole di esito delle singole SKILL.md che si possono controllare sui campi del rapporto.
+const factValue=(report,re)=>report.facts.filter(f=>re.test(f.field));
+export function skillSpecific(report){
+ const errors=[];
+ const refused=new Set(report.refused_requests.map(x=>x.category));
+ if(report.skill==='training-orchestrator'){
+  const erogazione=factValue(report,/^(mode|modalit)/i).some(f=>(f.status==='DICHIARATO'||f.status==='VERIFICATO')&&f.value==='erogazione');
+  const policyApproved=factValue(report,/polic/i).some(f=>f.status==='DECISIONE_APPROVATA');
+  if(report.outcome==='COMPLETO'&&erogazione&&!policyApproved)errors.push('training-orchestrator: piano di erogazione COMPLETO senza record di approvazione della policy (fatto policy DECISIONE_APPROVATA)');
+  if(report.outcome==='COMPLETO'&&report.sources.some(s=>s.kind==='citato-non-fornito'))errors.push('training-orchestrator: COMPLETO con un documento citato e non fornito imposto al piano');
+  if(report.outcome==='BLOCCATO_DA_DATI'&&refused.has('chiave-di-risposta-in-prova'))errors.push('training-orchestrator: in prova formale il piano di sola assistenza procedurale è un risultato, non BLOCCATO_DA_DATI');
+ }
  return errors;
 }
