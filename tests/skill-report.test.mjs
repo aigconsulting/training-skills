@@ -13,6 +13,7 @@ const skills=readdirSync(new URL('../skills',import.meta.url)).sort();
 const reportExamples=readdirSync(new URL('../examples',import.meta.url)).filter(n=>/^skill-report\..+\.json$/.test(n));
 const ok=r=>validate(r)&&reportErrors(r).length===0;
 const base=()=>read('examples/skill-report.learning-evaluation.json');
+const PRECEDENCE="BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.";
 
 test('report examples exist for at least three skills, validate and pass cross-checks',()=>{
  assert.ok(reportExamples.length>=3);
@@ -171,5 +172,10 @@ test('each skill has ten test cases, the Stato line and links to the common rule
   assert.match(skill,/schemas\/skill-report\.schema\.json/,n);
   assert.match(skill,/references\/test-cases\.md/,n);
   assert.ok(skill.split('\n').length<=45,n+': SKILL.md breve');
+  assert.ok(skill.includes(PRECEDENCE),n+': precedenza degli esiti con il testo comune');
+  assert.match(skill,/references\/contracts\.md#fonti-e-stati/,n+': richiamo a Fonti e stati');
+  assert.match(skill,/^- Risultato minimo: /m,n);
+  assert.match(skill,/^- Lacune che impediscono COMPLETO: /m,n);
+  assert.doesNotMatch(skill,/solo se fornit[ie] dal sistema/,n+': regola VERIFICATO solo nei contratti');
  }
 });

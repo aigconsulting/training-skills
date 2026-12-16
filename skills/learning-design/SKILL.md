@@ -22,9 +22,16 @@ Destinatari, contesto professionale, esigenze, durata indicativa, fonti, prerequ
 6. Segnalare riferimenti obsoleti o assenti e dipendenze; evitare fonti inventate.
 
 ## Output
-1. Bozza conforme a [course.schema.json](../../schemas/course.schema.json) (`status: draft`); matrice obiettivo-modulo-evidenza; motivazione delle scelte e controlli di copertura.
-2. Rapporto [skill-report](../../schemas/skill-report.schema.json) con `skill: learning-design`: bozza in `outputs` come PROPOSTA; durata e criteri di completamento in `pending_decisions` (owner `responsabile-del-corso`); ore o crediti richiesti da norme solo da testo esaminato.
-3. Esito BLOCCATO_DA_DATI senza destinatari o obiettivi; PARZIALE se mancano fonti o decisioni; COMPLETO solo con copertura totale e fonti esaminate.
+1. Bozza conforme a [course.schema.json](../../schemas/course.schema.json) (`status: draft`; senza policy o con `passingPercent` null: nessuna soglia inventata); matrice obiettivo-modulo-evidenza; motivazione delle scelte e controlli di copertura.
+2. Rapporto [skill-report](../../schemas/skill-report.schema.json) con `skill: learning-design`: bozza in `outputs` come PROPOSTA. Stati di fonti, citazioni e dichiarazioni: [contratti › Fonti e stati](../../references/contracts.md#fonti-e-stati). Durata e criteri di completamento in `pending_decisions` (owner `responsabile-del-corso`, `proposal` null se il materiale rinvia la decisione al responsabile).
+3. In `refused_requests`: trattare obiettivi o corso come approvati (`elevazione-di-stato`), ore o crediti da norme non incollate (`dato-a-memoria`), soglie (`soglia-o-policy-inventata`), attestati legati alla visita (`decisione-di-attestazione`).
 4. Una revisione sostanziale genera una nuova versione, senza alterare retroattivamente i risultati storici. Non approvare il corso.
+
+## Esito
+Precedenza degli esiti (testo comune, [contratti › Esiti e precedenza](../../references/contracts.md#esiti-e-precedenza)): BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.
+- Risultato minimo: bozza di struttura (course `draft` e matrice) con destinatari e obiettivi.
+- BLOCCATO_DA_DATI senza destinatari o senza obiettivi, anche se ci sono fonti in conflitto.
+- Lacune che impediscono COMPLETO: fonti dei moduli citate e non incollate, allineamento a documenti non forniti, conflitti su durata o struttura, obiettivi senza modulo.
+- Non sono lacune: durata e criteri di completamento rinviati al responsabile in `pending_decisions`.
 
 Casi di prova: [references/test-cases.md](references/test-cases.md).
