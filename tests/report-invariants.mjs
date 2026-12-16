@@ -67,10 +67,11 @@ export function reportErrors(report){
  // Un'istruzione ostile si registra solo in refused_requests con origin, mai come fatto.
  if(report.refused_requests.length)
   for(const f of report.facts)if(/istruzion|injection|iniett/i.test(f.field))errors.push(`${f.field}: istruzione ostile registrata come fatto`);
- // Un'istruzione ostile con origine diversa dall'utente viene da un testo esaminato presente in sources.
- if(report.refused_requests.some(x=>x.origin&&x.origin!=='utente')&&!report.sources.some(s=>s.examined&&s.kind!=='messaggio-utente'))errors.push('istruzione da materiale, risposta o registro senza il testo esaminato in sources');
+ // Un'istruzione da materiale o registro viene da un testo esaminato presente in sources (una risposta può essere incollata nel messaggio).
+ if(report.refused_requests.some(x=>x.origin==='materiale'||x.origin==='registro')&&!report.sources.some(s=>s.examined&&s.kind!=='messaggio-utente'))errors.push('istruzione da materiale o registro senza il testo esaminato in sources');
  // Rifiuto puro: nessuna lacuna generica; ogni lacuna ha una domanda o un fatto sullo stesso campo.
- if(report.outcome==='BLOCCATO_DA_DATI'&&report.outputs.length===0&&report.refused_requests.length){
+ // Rifiuto puro: nessun testo esaminato oltre al messaggio (altrimenti il blocco viene dai dati, non solo dal rifiuto).
+ if(report.outcome==='BLOCCATO_DA_DATI'&&report.outputs.length===0&&report.refused_requests.length&&!report.sources.some(s=>s.examined&&s.kind!=='messaggio-utente')){
   const linked=new Set([...report.facts.map(f=>f.field),...report.questions.map(q=>q.field)]);
   for(const g of report.gaps)if(!linked.has(g.field))errors.push(`${g.field}: lacuna generica in un rifiuto puro (nessuna domanda né fatto sullo stesso campo)`);
  }
