@@ -424,6 +424,15 @@
               "properties": {
                 "status": {
                   "const": "DICHIARATO"
+                },
+                "examined": {
+                  "const": true
+                },
+                "date": {
+                  "type": "null"
+                },
+                "date_kind": {
+                  "const": null
                 }
               }
             }

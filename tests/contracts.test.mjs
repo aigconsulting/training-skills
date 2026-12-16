@@ -39,6 +39,7 @@ test('domain schemas never force invented values',()=>{
  c2.policy.passingPercent=80;assert.ok(validators.course(c2));
  const e=read('examples/evaluation.json');e.attemptId=null;assert.ok(validators.evaluation(e),'tentativo ignoto = null');
  const d=read('examples/dossier.json');d.issuedAt='2026-12-10T10:00:00Z';assert.equal(validators.dossier(d),false,'il dossier non è un attestato');
+ const d3=read('examples/dossier.json');assert.deepEqual(d3.reviewRefs,['review-1']);delete d3.reviewRefs;assert.ok(validators.dossier(d3),'reviewRefs facoltativo');d3.reviewRefs=['review 1'];assert.equal(validators.dossier(d3),false,'riferimento non opaco');
  const d2=read('examples/dossier.json');d2.validity='tre anni';assert.ok(validators.dossier(d2));d2.status='approved';assert.equal(validators.dossier(d2),false);
  const a=read('examples/adaptive-recommendation.json');const r=a.objectives[0].recommendation;a.objectives[0].recommendation=[...r,...r];assert.equal(validators['adaptive-recommendation'](a),false,'al massimo tre interventi');
  const a2=read('examples/adaptive-recommendation.json');a2.objectives[1].certainty='sufficient';assert.equal(validators['adaptive-recommendation'](a2),false,'senza evidenze certainty insufficient');

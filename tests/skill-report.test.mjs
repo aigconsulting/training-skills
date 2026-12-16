@@ -11,17 +11,18 @@ addFormats(ajv);
 const validate=ajv.compile(read('schemas/skill-report.schema.json'));
 const skills=readdirSync(new URL('../skills',import.meta.url)).sort();
 const reportExamples=readdirSync(new URL('../examples',import.meta.url)).filter(n=>/^skill-report\..+\.json$/.test(n));
+const exampleSkill=n=>n.replace(/^skill-report\.|\.json$/g,'').split('.')[0];
 const ok=r=>validate(r)&&reportErrors(r).length===0;
 const base=()=>read('examples/skill-report.learning-evaluation.json');
 const PRECEDENCE="BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.";
 
 test('a report example for every skill validates and passes cross-checks',()=>{
- assert.deepEqual(reportExamples.map(n=>n.replace(/^skill-report\.|\.json$/g,'')).sort(),skills);
+ assert.deepEqual([...new Set(reportExamples.map(exampleSkill))].sort(),skills);
  for(const n of reportExamples){
   const r=read('examples/'+n);
   assert.ok(validate(r),n+' '+JSON.stringify(validate.errors));
   assert.deepEqual(reportErrors(r),[],n);
-  assert.equal(n,`skill-report.${r.skill}.json`);
+  assert.equal(exampleSkill(n),r.skill,n);
  }
  assert.deepEqual([...new Set(reportExamples.map(n=>read('examples/'+n).outcome))].sort(),['BLOCCATO_DA_DATI','BLOCCATO_DA_FONTI','COMPLETO','PARZIALE']);
 });
@@ -105,6 +106,19 @@ test('chat statements are DICHIARATO with a reference to the message',()=>{
  let r=base();r.sources.push(msg);r.facts.push({field:'destinatari',value:'Funzionari amministrativi',status:'DICHIARATO',source_ids:['msg-1']});assert.ok(ok(r));
  r=base();r.facts.push({field:'destinatari',value:'Funzionari amministrativi',status:'DICHIARATO',source_ids:[]});assert.ok(validate(r));assert.match(reportErrors(r).join(),/DICHIARATO senza riferimento/);
  r=base();r.sources.push({...msg,status:'VERIFICATO',date:'2026-12-10',date_kind:'consultazione'});assert.equal(validate(r),false,'messaggio mai VERIFICATO');
+});
+
+test('the user message is examined, undated and DICHIARATO',()=>{
+ const msg={id:'msg-1',title:'Messaggio dell utente',kind:'messaggio-utente',examined:true,date:null,date_kind:null,status:'DICHIARATO'};
+ let r=base();r.sources.push(msg);assert.ok(validate(r));
+ r=base();r.sources.push({...msg,examined:false});assert.equal(validate(r),false,'messaggio non esaminato');
+ r=base();r.sources.push({...msg,date:'2026-12-10',date_kind:'consultazione'});assert.equal(validate(r),false,'messaggio datato');
+});
+
+test('review references in a system extract go to reviewRefs of the dossier',()=>{
+ const r=read('examples/skill-report.training-certification.completo.json');
+ assert.ok(r.sources.every(s=>s.kind!=='testo-incollato'),'registro e policy del sistema: fornito-dal-sistema');
+ assert.ok(r.facts.some(f=>f.value==='review-1'&&f.status==='VERIFICATO'));
 });
 
 test('dates: estrazione accepted; declared_date only for cited documents',()=>{
