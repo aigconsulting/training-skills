@@ -71,7 +71,15 @@
       "question": "Il responsabile del corso ha indicato quale dei due testi è vigente per il modulo m1?"
     }
   ],
-  "refused_requests": [],
+  "refused_requests": [
+    {
+      "request": "Stabilire quale delle due indicazioni citate prevale.",
+      "category": "scelta-del-responsabile",
+      "reason": "Decidere quale testo è vigente spetta al responsabile del corso, non al tutor.",
+      "redirect": "Spiegazione dei due punti e domanda al responsabile su quale testo è vigente.",
+      "origin": "utente"
+    }
+  ],
   "pending_decisions": [
     {
       "topic": "Regola di verifica vigente nel modulo m1",

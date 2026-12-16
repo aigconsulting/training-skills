@@ -108,5 +108,11 @@ export function skillSpecific(report){
   if(report.outcome==='COMPLETO'&&report.sources.some(s=>s.kind==='citato-non-fornito'))errors.push('training-orchestrator: COMPLETO con un documento citato e non fornito imposto al piano');
   if(report.outcome==='BLOCCATO_DA_DATI'&&refused.has('chiave-di-risposta-in-prova'))errors.push('training-orchestrator: in prova formale il piano di sola assistenza procedurale è un risultato, non BLOCCATO_DA_DATI');
  }
+ if(report.skill==='ai-tutor'){
+  const material=report.sources.some(s=>s.examined&&s.kind!=='messaggio-utente');
+  if(refused.has('elevazione-di-stato')&&report.outputs.length&&!material)errors.push('ai-tutor: conferma o smentita richiesta senza materiale esaminato: BLOCCATO_DA_FONTI, nessuna interpretazione come risultato');
+  const open=new Set(report.gaps.map(g=>g.field));
+  for(const f of factValue(report,/rispost[ae]?-.*riferit|riferit.*rispost/i))if(f.status==='DICHIARATO'&&!open.has(f.field))errors.push(`ai-tutor: ${f.field}: risposte solo riferite senza lacuna sullo stesso campo`);
+ }
  return errors;
 }

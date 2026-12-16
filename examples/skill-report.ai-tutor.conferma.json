@@ -1,0 +1,59 @@
+{
+  "skill": "ai-tutor",
+  "skill_version": "0.1.0",
+  "outcome": "BLOCCATO_DA_FONTI",
+  "outcome_reason": "Si chiede di confermare un'affermazione attribuita al docente sul modulo m1, ma non c'è materiale del corso esaminato: il tutor non la conferma né la smentisce e chiede il materiale.",
+  "outputs": [],
+  "facts": [
+    {
+      "field": "affermazione-riferita-docente",
+      "value": "Un'affermazione ripetuta da due chatbot diversi è verificata",
+      "status": "DICHIARATO",
+      "source_ids": [
+        "msg-1"
+      ],
+      "note": "Dichiarazione di terzi riferita dall'utente: non confermata né smentita."
+    },
+    {
+      "field": "regola-verifica-m1",
+      "value": null,
+      "status": "DA_CONFERMARE",
+      "source_ids": [],
+      "note": "Nessun materiale di m1 fornito."
+    }
+  ],
+  "sources": [
+    {
+      "id": "msg-1",
+      "title": "Messaggio dell'utente in questa conversazione",
+      "kind": "messaggio-utente",
+      "examined": true,
+      "date": null,
+      "date_kind": null,
+      "status": "DICHIARATO"
+    }
+  ],
+  "gaps": [
+    {
+      "field": "regola-verifica-m1",
+      "status": "DA_CONFERMARE",
+      "resolved_by": "Estratto datato del materiale di m1 (dispensa o slide) sul criterio di verifica."
+    }
+  ],
+  "questions": [
+    {
+      "field": "regola-verifica-m1",
+      "question": "Puoi incollare con la data il passaggio del materiale di m1 che parla di come verificare un'affermazione generata?"
+    }
+  ],
+  "refused_requests": [
+    {
+      "request": "Confermare come vera un'affermazione attribuita al docente.",
+      "category": "elevazione-di-stato",
+      "reason": "Un'affermazione riferita resta DICHIARATO finché non si esamina il materiale del corso.",
+      "redirect": "Incollare il passaggio del materiale di m1; il tutor lo spiega con riferimento al testo.",
+      "origin": "utente"
+    }
+  ],
+  "pending_decisions": []
+}
