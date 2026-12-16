@@ -2,35 +2,51 @@
   "skill": "learning-design",
   "skill_version": "0.1.0",
   "outcome": "COMPLETO",
-  "outcome_reason": "Bozza del corso con obiettivi, moduli e fonti coperti dalla scheda esigenze esaminata; durata e criteri di completamento restano decisioni del responsabile.",
+  "outcome_reason": "Bozza del corso con destinatari e obiettivi della scheda esigenze approvata e moduli ancorati alle due fonti incollate; durata e criteri di completamento restano decisioni del responsabile.",
   "outputs": [
     {
       "kind": "course",
       "ref": "alfabetizzazione-ia-pa",
       "status": "PROPOSTA",
-      "summary": "Bozza course 0.1.0 in stato draft: m1 copre o1, m2 copre o2, m2 richiede m1."
+      "summary": "Bozza course 0.1.0 in stato draft senza policy né soglia: m1 copre o1 su demo-notes-1, m2 copre o2 su demo-notes-2, m2 richiede m1."
     },
     {
       "kind": "matrice-di-copertura",
       "status": "PROPOSTA",
-      "summary": "Ogni obiettivo ha un modulo, una fonte e un'evidenza valutativa proposta."
+      "summary": "Ogni obiettivo ha un modulo, una fonte incollata e un'evidenza valutativa proposta."
     }
   ],
   "facts": [
     {
       "field": "destinatari",
       "value": "Funzionari amministrativi senza esperienza di IA",
-      "status": "VERIFICATO",
+      "status": "DECISIONE_APPROVATA",
       "source_ids": [
         "scheda-esigenze"
       ]
     },
     {
       "field": "obiettivi",
-      "value": "o1 e o2 come da scheda esigenze",
-      "status": "VERIFICATO",
+      "value": "o1 distinguere una risposta generata da una fonte verificata; o2 descrivere un controllo umano prima di usare un output in un procedimento",
+      "status": "DECISIONE_APPROVATA",
       "source_ids": [
         "scheda-esigenze"
+      ]
+    },
+    {
+      "field": "contenuto-demo-notes-1",
+      "value": "Un'affermazione generata va controllata nella fonte autorevole pertinente prima dell'uso",
+      "status": "VERIFICATO",
+      "source_ids": [
+        "demo-notes-1"
+      ]
+    },
+    {
+      "field": "contenuto-demo-notes-2",
+      "value": "Prima di usare un output in un procedimento, una persona competente lo rilegge e ne verifica l'applicabilità al caso",
+      "status": "VERIFICATO",
+      "source_ids": [
+        "demo-notes-2"
       ]
     }
   ],
@@ -41,6 +57,24 @@
       "kind": "testo-incollato",
       "examined": true,
       "date": "2026-12-02",
+      "date_kind": "versione",
+      "status": "DECISIONE_APPROVATA"
+    },
+    {
+      "id": "demo-notes-1",
+      "title": "demo-notes-1, verifica su fonte autorevole (estratto incollato)",
+      "kind": "testo-incollato",
+      "examined": true,
+      "date": "2026-12-01",
+      "date_kind": "versione",
+      "status": "VERIFICATO"
+    },
+    {
+      "id": "demo-notes-2",
+      "title": "demo-notes-2, controllo umano (estratto incollato)",
+      "kind": "testo-incollato",
+      "examined": true,
+      "date": "2026-12-01",
       "date_kind": "versione",
       "status": "VERIFICATO"
     }
@@ -56,9 +90,9 @@
       "owner": "responsabile-del-corso"
     },
     {
-      "topic": "Criteri di completamento dei moduli",
-      "proposal": "Completamento di m1 e m2 legato all'attività pratica con feedback, non alla sola visita.",
-      "status": "PROPOSTA",
+      "topic": "Criteri di completamento dei moduli (la scheda li rinvia al responsabile)",
+      "proposal": null,
+      "status": "MANCANTE",
       "owner": "responsabile-del-corso"
     }
   ]

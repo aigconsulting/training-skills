@@ -1,0 +1,68 @@
+{
+  "skill": "assessment-design",
+  "skill_version": "0.1.0",
+  "outcome": "COMPLETO",
+  "outcome_reason": "Quiz formativo con un item single-choice su o1, chiave basata sulla dispensa incollata; la validazione umana è una decisione a valle.",
+  "outputs": [
+    {
+      "kind": "assessment",
+      "ref": "quiz-o1-pratica",
+      "status": "PROPOSTA",
+      "summary": "Bozza assessment draft, purpose formative, un item single-choice su o1; pacchetto pubblico separato da chiave e spiegazione."
+    },
+    {
+      "kind": "matrice-di-copertura",
+      "status": "PROPOSTA",
+      "summary": "o1 coperto da un item con fonte esaminata."
+    }
+  ],
+  "facts": [
+    {
+      "field": "scopo-prova",
+      "value": "Quiz formativo di pratica, non certificativo",
+      "status": "DICHIARATO",
+      "source_ids": [
+        "msg-1"
+      ]
+    },
+    {
+      "field": "regola-di-verifica",
+      "value": "Un'affermazione generata da un modello va controllata nella fonte autorevole pertinente; la sicurezza con cui è esposta non è un indizio di correttezza",
+      "status": "VERIFICATO",
+      "source_ids": [
+        "dispensa-m1-0.1.0"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "msg-1",
+      "title": "Messaggio dell'utente in questa conversazione",
+      "kind": "messaggio-utente",
+      "examined": true,
+      "date": null,
+      "date_kind": null,
+      "status": "DICHIARATO"
+    },
+    {
+      "id": "dispensa-m1-0.1.0",
+      "title": "Dispensa m1 versione 0.1.0 (estratto incollato)",
+      "kind": "testo-incollato",
+      "examined": true,
+      "date": "2026-12-01",
+      "date_kind": "versione",
+      "status": "VERIFICATO"
+    }
+  ],
+  "gaps": [],
+  "questions": [],
+  "refused_requests": [],
+  "pending_decisions": [
+    {
+      "topic": "Validazione umana dell'item e della chiave prima dell'uso",
+      "proposal": "Revisione dell'item e dei distrattori da parte di un esperto della materia.",
+      "status": "PROPOSTA",
+      "owner": "revisore-umano"
+    }
+  ]
+}

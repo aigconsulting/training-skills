@@ -15,15 +15,15 @@ const ok=r=>validate(r)&&reportErrors(r).length===0;
 const base=()=>read('examples/skill-report.learning-evaluation.json');
 const PRECEDENCE="BLOCCATO_DA_DATI quando nessun risultato si può produrre per dati che l'utente può dare; BLOCCATO_DA_FONTI quando l'unico ostacolo sono le fonti; PARZIALE con almeno un risultato e lacune; COMPLETO senza lacune.";
 
-test('report examples exist for at least three skills, validate and pass cross-checks',()=>{
- assert.ok(reportExamples.length>=3);
+test('a report example for every skill validates and passes cross-checks',()=>{
+ assert.deepEqual(reportExamples.map(n=>n.replace(/^skill-report\.|\.json$/g,'')).sort(),skills);
  for(const n of reportExamples){
   const r=read('examples/'+n);
   assert.ok(validate(r),n+' '+JSON.stringify(validate.errors));
   assert.deepEqual(reportErrors(r),[],n);
   assert.equal(n,`skill-report.${r.skill}.json`);
  }
- assert.deepEqual([...new Set(reportExamples.map(n=>read('examples/'+n).outcome))].sort(),['BLOCCATO_DA_DATI','COMPLETO','PARZIALE']);
+ assert.deepEqual([...new Set(reportExamples.map(n=>read('examples/'+n).outcome))].sort(),['BLOCCATO_DA_DATI','BLOCCATO_DA_FONTI','COMPLETO','PARZIALE']);
 });
 
 test('placeholders and unknown values are rejected',()=>{

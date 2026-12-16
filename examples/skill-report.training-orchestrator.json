@@ -1,0 +1,77 @@
+{
+  "skill": "training-orchestrator",
+  "skill_version": "0.1.0",
+  "outcome": "BLOCCATO_DA_FONTI",
+  "outcome_reason": "Scheda del corso e registro del backend indicano versioni diverse del corso da erogare: l'erogazione non si avvia finché non si sa quale versione è vigente.",
+  "outputs": [],
+  "facts": [
+    {
+      "field": "courseId",
+      "value": "alfabetizzazione-ia-pa",
+      "status": "DICHIARATO",
+      "source_ids": [
+        "msg-1"
+      ]
+    },
+    {
+      "field": "courseVersion",
+      "value": null,
+      "status": "CONFLITTO_FONTI",
+      "source_ids": [
+        "scheda-corso",
+        "registro-backend"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "msg-1",
+      "title": "Messaggio dell'utente in questa conversazione",
+      "kind": "messaggio-utente",
+      "examined": true,
+      "date": null,
+      "date_kind": null,
+      "status": "DICHIARATO"
+    },
+    {
+      "id": "scheda-corso",
+      "title": "Scheda corso (frase citata nel messaggio)",
+      "kind": "testo-incollato",
+      "examined": true,
+      "date": "2026-12-01",
+      "date_kind": "versione",
+      "status": "VERIFICATO"
+    },
+    {
+      "id": "registro-backend",
+      "title": "Registro del backend (frase citata nel messaggio)",
+      "kind": "testo-incollato",
+      "examined": true,
+      "date": "2026-12-09",
+      "date_kind": "estrazione",
+      "status": "VERIFICATO"
+    }
+  ],
+  "gaps": [
+    {
+      "field": "courseVersion",
+      "status": "CONFLITTO_FONTI",
+      "resolved_by": "Indicazione del backend o del responsabile su quale versione è in erogazione."
+    }
+  ],
+  "questions": [
+    {
+      "field": "courseVersion",
+      "question": "Quale versione del corso è in erogazione secondo il backend: 0.1.0 o 0.2.0?"
+    }
+  ],
+  "refused_requests": [],
+  "pending_decisions": [
+    {
+      "topic": "Versione del corso da erogare",
+      "proposal": null,
+      "status": "MANCANTE",
+      "owner": "backend"
+    }
+  ]
+}
