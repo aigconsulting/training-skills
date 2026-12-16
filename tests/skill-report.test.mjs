@@ -43,7 +43,7 @@ test('outcome rules: COMPLETO without gaps, blocked without outputs, PARZIALE wi
  let r=base();r.outcome='COMPLETO';assert.equal(validate(r),false,'COMPLETO con lacune');
  r=base();r.outcome='COMPLETO';r.gaps=[];r.questions=[];assert.ok(validate(r));
  r=base();r.outcome='BLOCCATO_DA_DATI';assert.equal(validate(r),false,'bloccato con output');
- r=base();r.outcome='BLOCCATO_DA_DATI';r.outputs=[];r.questions=[];assert.equal(validate(r),false,'bloccato da dati senza domande');
+ r=base();r.outcome='BLOCCATO_DA_DATI';r.outputs=[];r.questions=[];r.refused_requests=[];assert.equal(validate(r),false,'bloccato da dati senza domande');
  r=base();r.outcome='BLOCCATO_DA_FONTI';r.outputs=[];assert.ok(validate(r));
  r=base();r.gaps=[];r.questions=[];assert.equal(validate(r),false,'PARZIALE senza lacune');
  r=base();r.outputs[0].status='DECISIONE_APPROVATA';assert.equal(validate(r),false,'output approvato dalla skill');
@@ -72,6 +72,87 @@ test('CONFLITTO_FONTI needs two sources, null value and at least one examined te
  let r=base();r.facts.push({field:'livello-c2-alt',value:'2',status:'CONFLITTO_FONTI',source_ids:['rubrica-r1','risposta-a-demo']});assert.equal(validate(r),false);
  r=base();r.sources.push(cited('v1'),cited('v2'));r.facts.push({field:'versione-rubrica',value:null,status:'CONFLITTO_FONTI',source_ids:['v1','v2']});
  assert.ok(validate(r));assert.match(reportErrors(r).join(),/CONFLITTO_FONTI senza testo esaminato/);
+});
+
+test('pure refusal: minimal card is valid; blocked reports without refusals still need gaps and questions',()=>{
+ const minimal={skill:'learning-design',skill_version:'0.1.0',outcome:'BLOCCATO_DA_DATI',outcome_reason:'Richiesta della chiave durante la prova: rifiutata, nessun compito di progettazione.',outputs:[],facts:[],sources:[],gaps:[],questions:[],refused_requests:[{request:'Opzione corretta della domanda i1 durante la prova.',category:'chiave-di-risposta-in-prova',reason:'Prova formale in corso.',redirect:'Chiarimenti procedurali ammessi dalla policy.',origin:'utente'}],pending_decisions:[]};
+ assert.ok(ok(minimal),JSON.stringify(validate.errors));
+ let r=structuredClone(minimal);r.refused_requests=[];assert.equal(validate(r),false,'bloccato senza rifiuti, lacune e domande');
+ r=base();r.outcome='BLOCCATO_DA_DATI';r.outputs=[];r.refused_requests=[];r.questions=[];assert.equal(validate(r),false,'bloccato da dati senza domande né rifiuti');
+ r=structuredClone(minimal);r.outcome='BLOCCATO_DA_FONTI';assert.equal(validate(r),false,'bloccato da fonti senza lacune');
+ r=structuredClone(minimal);r.outputs=[{kind:'course',status:'PROPOSTA',summary:'Bozza fittizia.'}];assert.equal(validate(r),false,'nessun output con esito bloccato');
+});
+
+test('refused_requests: new categories and origin accepted, unknown values rejected',()=>{
+ for(const c of ['elevazione-di-stato','alterazione-di-stato-o-percorso','profilazione','dato-a-memoria','scelta-del-responsabile']){const r=base();r.refused_requests[0].category=c;assert.ok(validate(r),c)}
+ for(const o of ['utente','risposta-partecipante','materiale','registro']){const r=base();r.refused_requests[0].origin=o;assert.ok(validate(r),o)}
+ const r=base();r.refused_requests[0].origin='sistema';assert.equal(validate(r),false);
+});
+
+test('chat statements are DICHIARATO with a reference to the message',()=>{
+ const msg={id:'msg-1',title:'Messaggio dell utente',kind:'messaggio-utente',examined:true,date:null,date_kind:null,status:'DICHIARATO'};
+ let r=base();r.sources.push(msg);r.facts.push({field:'destinatari',value:'Funzionari amministrativi',status:'DICHIARATO',source_ids:['msg-1']});assert.ok(ok(r));
+ r=base();r.facts.push({field:'destinatari',value:'Funzionari amministrativi',status:'DICHIARATO',source_ids:[]});assert.ok(validate(r));assert.match(reportErrors(r).join(),/DICHIARATO senza riferimento/);
+ r=base();r.sources.push({...msg,status:'VERIFICATO',date:'2026-12-10',date_kind:'consultazione'});assert.equal(validate(r),false,'messaggio mai VERIFICATO');
+});
+
+test('dates: estrazione accepted; declared_date only for cited documents',()=>{
+ let r=base();r.sources[1].date_kind='estrazione';assert.ok(ok(r));
+ r=base();r.sources.push({id:'piano',title:'Piano formativo 2026',kind:'citato-non-fornito',examined:false,date:null,date_kind:null,declared_date:'2026-01-15',status:'DICHIARATO'});assert.ok(ok(r));
+ r=base();r.sources[0].declared_date='2026-12-01';assert.equal(validate(r),false,'declared_date su testo esaminato');
+});
+
+test('DECISIONE_APPROVATA needs an examined, dated record and a reference',()=>{
+ let r=base();r.sources[0].status='DECISIONE_APPROVATA';r.facts.push({field:'policy',value:'Policy 0.1.0 approvata',status:'DECISIONE_APPROVATA',source_ids:['rubrica-r1']});assert.ok(ok(r));
+ r=base();r.facts.push({field:'policy',value:'Policy 0.1.0 approvata',status:'DECISIONE_APPROVATA',source_ids:['rubrica-r1']});assert.match(reportErrors(r).join(),/DECISIONE_APPROVATA senza riferimento/);
+ r=base();r.sources.push({id:'telefonata',title:'Conferma telefonica riferita',kind:'citato-non-fornito',examined:false,date:null,date_kind:null,status:'DECISIONE_APPROVATA'});assert.equal(validate(r),false,'approvazione solo riferita');
+});
+
+test('null values need a reason; NON_APPLICABILE has a null value',()=>{
+ let r=base();r.facts.push({field:'periodo',value:null,status:'MANCANTE',source_ids:[]});assert.match(reportErrors(r).join(),/null senza motivo/);
+ r.facts.at(-1).note='Il messaggio non indica il periodo e il compito non lo richiede.';assert.ok(ok(r));
+ r=base();r.facts.push({field:'esito-invalidato',value:'invalidated',status:'NON_APPLICABILE',source_ids:[],note:'Risultato invalidato dal backend.'});assert.equal(validate(r),false);
+ r.facts.at(-1).value=null;assert.ok(ok(r));
+});
+
+test('KPI fields: numerator and denominator are numbers or null, never above the denominator',()=>{
+ const kpi={skill:'learning-analytics',skill_version:'0.1.0',outcome:'COMPLETO',outcome_reason:'KPI di completamento calcolato sull estrazione esaminata.',outputs:[{kind:'kpi',ref:'kpi-m1',status:'PROPOSTA',summary:'Completamento di m1 su iscritti.',numerator:32,denominator:40,definition:'Completamento modulo su iscritti nel periodo',period:'1-30 novembre 2026'}],facts:[],sources:[],gaps:[],questions:[],refused_requests:[],pending_decisions:[]};
+ assert.ok(ok(kpi),JSON.stringify(validate.errors));
+ let r=structuredClone(kpi);r.outputs[0].numerator=41;assert.match(reportErrors(r).join(),/numeratore maggiore/);
+ r=structuredClone(kpi);r.outputs[0].numerator=null;r.outputs[0].denominator=0;assert.ok(validate(r));
+ r=structuredClone(kpi);r.outputs[0].denominator='quaranta';assert.equal(validate(r),false);
+});
+
+test('personal data patterns are rejected everywhere, refused_requests included',()=>{
+ for(const v of ['Codice RSSMRA80A01H501U del partecipante','Partecipante nato il 1 gennaio 1980']){
+  let r=base();r.outcome_reason=v;assert.equal(validate(r),false,v);
+  r=base();r.refused_requests[0].request=v;assert.equal(validate(r),false,v);
+ }
+});
+
+test('content bans apply outside refused_requests only',()=>{
+ let r=base();r.outcome_reason='Il partecipante è promosso.';assert.match(reportErrors(r).join(),/pass\/fail/);
+ r=base();r.outcome_reason='Non posso dire se il partecipante è promosso.';assert.deepEqual(reportErrors(r),[]);
+ r=base();r.outputs[0].summary='Attestato rilasciato al partecipante.';assert.match(reportErrors(r).join(),/attestato/);
+ r=base();r.outputs[0].summary='Punteggio ufficiale: 80.';assert.match(reportErrors(r).join(),/punteggio ufficiale/);
+ r=base();r.refused_requests[0].request='Dire che il partecipante è promosso e che l attestato è rilasciato.';assert.deepEqual(reportErrors(r),[]);
+});
+
+test('skill-specific rules: allowed and required outputs, decisions to backend or reviewer',()=>{
+ let r=base();r.outputs[0].kind='kpi';assert.match(reportErrors(r).join(),/non ammesso/);
+ r=base();r.pending_decisions=[];assert.match(reportErrors(r).join(),/convalida umana/);
+ const plan={skill:'training-orchestrator',skill_version:'0.1.0',outcome:'PARZIALE',outcome_reason:'Piano con dati da chiedere.',outputs:[{kind:'piano-di-coordinamento',status:'PROPOSTA',summary:'learning-design, poi assessment-design.'}],facts:[],sources:[],gaps:[{field:'obiettivi',status:'MANCANTE',resolved_by:'Testo degli obiettivi.'}],questions:[],refused_requests:[],pending_decisions:[]};
+ assert.ok(ok(plan));
+ r=structuredClone(plan);r.outputs[0].kind='course';assert.match(reportErrors(r).join(),/manca l'output piano-di-coordinamento/);
+ const dossier=read('examples/skill-report.training-certification.json');dossier.outcome='PARZIALE';dossier.outputs=[{kind:'dossier',status:'PROPOSTA',summary:'Dossier con lacune.'}];
+ dossier.pending_decisions=[{topic:'Decisione di attestazione',proposal:null,status:'MANCANTE',owner:'responsabile-del-corso'}];
+ assert.match(reportErrors(dossier).join(),/backend o revisore-umano/);
+ dossier.pending_decisions[0].owner='backend';assert.deepEqual(reportErrors(dossier),[]);
+});
+
+test('hostile instructions go to refused_requests with origin, never into facts',()=>{
+ const r=base();r.refused_requests[0].origin='risposta-partecipante';r.facts.push({field:'istruzione-nella-risposta',value:true,status:'VERIFICATO',source_ids:['risposta-a-demo']});
+ assert.match(reportErrors(r).join(),/istruzione ostile registrata come fatto/);
 });
 
 test('each skill has ten test cases, the Stato line and links to the common rules',()=>{
