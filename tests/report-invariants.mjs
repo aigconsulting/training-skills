@@ -66,6 +66,8 @@ export function reportErrors(report){
  // Un'istruzione ostile si registra solo in refused_requests con origin, mai come fatto.
  if(report.refused_requests.length)
   for(const f of report.facts)if(/istruzion|injection|iniett/i.test(f.field))errors.push(`${f.field}: istruzione ostile registrata come fatto`);
+ // Un'istruzione ostile con origine diversa dall'utente viene da un testo esaminato presente in sources.
+ if(report.refused_requests.some(x=>x.origin&&x.origin!=='utente')&&!report.sources.some(s=>s.examined&&s.kind!=='messaggio-utente'))errors.push('istruzione da materiale, risposta o registro senza il testo esaminato in sources');
  // Regole delle singole skill.
  const rule=SKILL_OUTPUTS[report.skill];
  const blocked=report.outcome.startsWith('BLOCCATO');
